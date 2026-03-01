@@ -1,0 +1,25 @@
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+}
+
+th {
+  position: relative;
+}
+
+.resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  cursor: col-resize;
+  user-select: none;
+}
+
+.resizer:hover {
+  background: #007bff;
+}
