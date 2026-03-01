@@ -21,5 +21,16 @@ th {
 }
 
 .resizer:hover {
-  background: #007bff;
+  background: #5dabff;
+}
+
+tr.group-row {
+  background-color: #efefef;
+}
+
+tr.group-row > td {
+  padding: 2px 0 0 1px;
+  font-size: 75%;
+  font-weight: bold;
+  text-transform: uppercase;
 }

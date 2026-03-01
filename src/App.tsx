@@ -15,16 +15,16 @@ function App() {
   ];
 
   const columns: Column<User>[] = [
-    { label: "ID", key: 'id', hidden: false, width: 30, sortable: true },
+    { label: "ID", key: 'id', hidden: false, width: 30, sortable: true, groupable: false },
     { label: "Name",
       children: [
-        { label: "First", key: "firstName", hidden: false, width: 100, sortable: true },
-        { label: "Last", key: "lastName", hidden: false, width: 100, sortable: true }
+        { label: "First", key: "firstName", hidden: false, width: 100, sortable: true, groupable: false },
+        { label: "Last", key: "lastName", hidden: false, width: 100, sortable: true, groupable: false }
       ]
     },
-    { label: "Age", key: 'age', hidden: false, width: 40, sortable: true },
-    { label: "Grade", key: 'grade', hidden: true, width: 80, sortable: true },
-    { label: "Email", key: 'email', hidden: false, width: 280, sortable: false }
+    { label: "Age", key: 'age', hidden: false, width: 40, sortable: true, groupable: false },
+    { label: "Grade", key: 'grade', hidden: true, width: 80, sortable: true, groupable: true },
+    { label: "Email", key: 'email', hidden: false, width: 280, sortable: false, groupable: false }
   ]
 
   return (

@@ -21,18 +21,25 @@ function Body<T>({ columns, data, groupby }: {
   }
   traverse(columns, 0);
 
-  const groupedData = groupby
-    ? data.reduce((acc: { [key: string]: T[]}, item: T) => {
+  let groupedData: Record<string, T[]> = {"": data};
+
+  if (groupby) {
+    const groupColumn = columns.find(column => column.key === groupby);
+
+    if (groupColumn?.groupable) {
+      groupedData = data.reduce((acc, item) => {
         const groupValue = String(item[groupby]);
+
         if (!acc[groupValue]) {
           acc[groupValue] = [];
         }
+
         acc[groupValue].push(item);
-
         return acc;
-      }, {})
-    : { [String('')]: data };
-
+      }, {} as Record<string, T[]>);
+    }
+  }
+  
   return (
     <tbody>
       {
@@ -42,9 +49,9 @@ function Body<T>({ columns, data, groupby }: {
           return (
             <React.Fragment key={groupIndex}>
               {
-                (groupby && <tr>
-                  <td colSpan={leafColumns.length} style={{ backgroundColor: '#f4f4f4' }}>
-                    Grade: {groupValue}
+                (groupValue !== '' && <tr className='group-row'>
+                  <td colSpan={leafColumns.length}>
+                    {String(groupby)}: {groupValue}
                   </td>
                 </tr>)
               }
