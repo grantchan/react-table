@@ -3,9 +3,15 @@ import { useState } from 'react';
 
 import type { Column } from './types';
 
-function Head<T>({ columns }: {
+function Head<T>({ columns, sortby, onSortbyChange }: {
   columns: Column<T>[];
+  sortby?: {
+    column: keyof T | null;
+    direction?: 'asc' | 'desc';
+  };
+  onSortbyChange?: (newSortby: { column: keyof T | null }) => void
 }) {
+  
   // Count the leaves (non-hidden columns without children) of a given column
   function countLeaves<T>(col: Column<T>): number {
     if (!col.children || col.children.length === 0) return 1;
@@ -38,9 +44,10 @@ function Head<T>({ columns }: {
   }
   traverse(columns, 0);
 
+
   const [columnWidths, setColumnWidths] = useState(initalWidths);
 
-
+  // handle column resize
   const startResizing =
     (rowIndex: number, colIndex: number) =>
       (e: React.MouseEvent<HTMLDivElement>) => {
@@ -55,8 +62,7 @@ function Head<T>({ columns }: {
             newWidths[rowIndex][colIndex] = newWidth;
 
             return newWidths;
-          }
-          );
+          });
         };
 
         const onMouseUp = () => {
@@ -67,7 +73,6 @@ function Head<T>({ columns }: {
         document.addEventListener("mousemove", onMouseMove);
         document.addEventListener("mouseup", onMouseUp);
       }
-
 
   return (
     <thead>
@@ -90,9 +95,17 @@ function Head<T>({ columns }: {
                     rowSpan={rowSpan}
                     style={{ width: `${columnWidths[rowIndex][colIndex]}px` }}
                   >
-                    {col.label}
+                    {
+                      col.sortable
+                        ? <button 
+                            onClick={() => onSortbyChange?.({ column: col.key ?? null})}
+                            className="sortable-header"
+                          >
+                            {col.label} {sortby?.column === col.key ? (sortby?.direction === 'asc' ? '▲' : '▼') : ''}
+                          </button>
+                        : col.label
+                    }
 
-                    {/* Resizable handle */}
                     <div
                       className="resizer"
                       onMouseDown={startResizing(rowIndex, colIndex)} />

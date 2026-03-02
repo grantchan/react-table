@@ -2,9 +2,13 @@
 import React from 'react';
 import type { Column } from './types';
 
-function Body<T>({ columns, data, groupby }: {
+function Body<T>({ columns, data, sortby, groupby }: {
   columns: Column<T>[];
   data: T[];
+  sortby?: {
+    column: keyof T | null;
+    direction?: 'asc' | 'desc';
+  };
   groupby?: keyof T;
 }) {
   const leafColumns: Column<T>[] = [];
@@ -21,7 +25,22 @@ function Body<T>({ columns, data, groupby }: {
   }
   traverse(columns, 0);
 
-  let groupedData: Record<string, T[]> = {"": data};
+  // sort data
+  let sortedData = data;
+  if (sortby) {
+    sortedData = data.sort((a, b) => {
+      const key = sortby.column;
+      if (key === null) return 0;
+      
+      if (sortby.direction === 'desc') {
+        return b[key] > a[key] ? 1 : -1;
+      }
+      return a[key] > b[key] ? 1 : -1;
+    })
+  }
+
+  // group data
+  let groupedData: Record<string, T[]> = {"": sortedData};
 
   if (groupby) {
     const groupColumn = columns.find(column => column.key === groupby);

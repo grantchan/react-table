@@ -24,6 +24,14 @@ th {
   background: #5dabff;
 }
 
+th > button.sortable-header {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
 tr.group-row {
   background-color: #efefef;
 }
