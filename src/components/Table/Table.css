@@ -2,8 +2,12 @@ table {
   border-collapse: collapse;
 }
 
+thead {
+  background-color: #e9f1ff;
+}
+
 th, td {
-  border: 1px solid black;
+  border: 1px solid #c4bfbf;
 }
 
 th {
@@ -33,7 +37,7 @@ th > button.sortable-header {
 }
 
 tr.group-row {
-  background-color: #efefef;
+  background-color: #f0ffff;
 }
 
 tr.group-row > td {
@@ -41,4 +45,19 @@ tr.group-row > td {
   font-size: 75%;
   font-weight: bold;
   text-transform: uppercase;
+}
+
+tr.user-row {
+  background-color: #fffff2;
+}
+
+tr.assignment-header {
+  background-color: #efefef;
+  text-align: center;
+}
+
+tr.assignment-header > td {
+  padding: 2px 0 0 1px;
+  font-size: 85%;
+  font-weight: bold;
 }

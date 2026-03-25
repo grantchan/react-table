@@ -1,7 +1,7 @@
-
 import { useState } from 'react';
 
-import type { Column } from './types';
+import type { Column } from './Column';
+import { countLeaves } from './Column';
 
 function Head<T>({ columns, sortby, onSortbyChange }: {
   columns: Column<T>[];
@@ -11,14 +11,6 @@ function Head<T>({ columns, sortby, onSortbyChange }: {
   };
   onSortbyChange?: (newSortby: { column: keyof T | null }) => void
 }) {
-  
-  // Count the leaves (non-hidden columns without children) of a given column
-  function countLeaves<T>(col: Column<T>): number {
-    if (!col.children || col.children.length === 0) return 1;
-
-    return col.children.filter(col => !col.hidden)
-      .reduce((sum, child) => sum + countLeaves(child), 0);
-  }
 
   // Table header rows and initial column widths.
   const rows: Column<T>[][] = [];
@@ -26,26 +18,25 @@ function Head<T>({ columns, sortby, onSortbyChange }: {
 
   let maxDepth = 0;
 
-  function traverse(columns: Column<T>[], depth: number) {
+  function buildRows(columns: Column<T>[], depth: number) {
     maxDepth = Math.max(maxDepth, depth);
 
     rows[depth] = rows[depth] || [];
     initalWidths[depth] = initalWidths[depth] || [];
 
     columns.filter(column => !column.hidden)
-      .forEach(column => {
+      .forEach(column => {        
         rows[depth].push(column);
         initalWidths[depth].push(column.width || 100); // default width if undefined
 
         if (column.children && column.children.length > 0) {
-          traverse(column.children, depth + 1);
+          buildRows(column.children, depth + 1);
         }
       });
   }
-  traverse(columns, 0);
+  buildRows(columns, 0);
 
-
-  const [columnWidths, setColumnWidths] = useState(initalWidths);
+  const [columnWidths, setColumnWidths] = useState(() => initalWidths);
 
   // handle column resize
   const startResizing =
@@ -58,7 +49,7 @@ function Head<T>({ columns, sortby, onSortbyChange }: {
           const newWidth = startWidth + (event.clientX - startX);
 
           setColumnWidths((prevWidths) => {
-            const newWidths = [...prevWidths];
+            const newWidths = prevWidths.map(row => [...row]);
             newWidths[rowIndex][colIndex] = newWidth;
 
             return newWidths;
@@ -84,7 +75,7 @@ function Head<T>({ columns, sortby, onSortbyChange }: {
               row.map((col, colIndex) => {
                 const colSpan = countLeaves(col);
                 const rowSpan =
-                  (col.children && col.children.length > 0)
+                  (col.children && col.children.length > 0 && col.label !== col.children[0].label)
                     ? 1
                     : maxDepth + 1 - rowIndex;
 
