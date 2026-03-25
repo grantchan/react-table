@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
-import type { Column } from './types';
+import type { Column } from './Column';
 
 import Head from './Head';
 import Body from './Body';
 
 import './Table.css';
+import type { Row } from './Row';
 
-function Table<T>({ data, columns, groupby }: {
+function Table<T extends Row<T>>({ data, columns, groupby }: {
   data: T[];
   columns: Column<T>[];
   groupby?: keyof T;
