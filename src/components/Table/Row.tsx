@@ -2,11 +2,12 @@ import type { JSX } from "react";
 import { type Column } from "./Column";
 import React from "react";
 
-export interface Row<T> {
+export interface Row {
   readonly id: number;
-
-  render(columns: Column<T>[]): JSX.Element;
+  
+  render(columns: Column[]): JSX.Element;
 }
+
 
 export class Assignment {
   readonly id: number;
@@ -21,7 +22,7 @@ export class Assignment {
   }
 }
 
-export class AssignmentRow implements Row<AssignmentRow> {
+export class AssignmentRow implements Row {
   readonly assignment: Assignment;
   score: number;
 
@@ -34,29 +35,20 @@ export class AssignmentRow implements Row<AssignmentRow> {
     return this.assignment.id;
   }
 
-  render = (columns: Column<AssignmentRow & Assignment>[]): JSX.Element => {
+  render = (columns: Column[]): JSX.Element => {
     return (
       <tr key={this.assignment.id}>
         {
-          columns.map((column, columnIndex) => {
-            let value = '';
-            if (column.key === 'score') {
-              value = String(this.score);
-            } else {
-              value = column.key ? String(this.assignment[column.key as keyof Assignment]) : '';
-            }
-
-            return (column.colSpan && column.colSpan > 0) && (
-              <td colSpan={column.colSpan} key={columnIndex}>{ value }</td>
-            )
-          })
+          columns.map((column, columnIndex) => 
+            (column.colSpan && column.colSpan > 0) && (column.render(columnIndex, this))
+          )
         }
       </tr>
     );
   }
 }
 
-export class UserRow implements Row<UserRow> {
+export class UserRow implements Row {
   readonly id: number;
 
   firstName: string;
@@ -66,11 +58,38 @@ export class UserRow implements Row<UserRow> {
   grade: number;
   email: string;
 
-  assignmentColumns: Column<AssignmentRow & Assignment>[] = [
-    {label: "ID", key: "id", sortable: false, groupable: false},
-    {label: "Assignment Name", key: "name", sortable: false, groupable: false},
-    {label: "Due Date", key: "due", sortable: false, groupable: false},
-    {label: "Score", key: "score", sortable: false, groupable: false}
+  assignmentColumns: Column[] = [
+    {label: '', sortable: false, groupable: false,
+      render: (id, _row) => <td key={id}></td>
+    },
+    {label: "ID", sortable: false, groupable: false,
+      render(id, row) {
+        return row instanceof AssignmentRow
+          ? <td className="text-align-center" key={id} colSpan={this.colSpan}>{row.id}</td>
+          : <td key={id} colSpan={this.colSpan}></td>
+      }
+    },
+    {label: "Assignment Name", sortable: false, groupable: false,
+      render(id, row) {
+        return row instanceof AssignmentRow
+          ? <td key={id} colSpan={this.colSpan}>{row.assignment.name}</td>
+          : <td key={id} colSpan={this.colSpan}></td>
+      }
+    },
+    {label: "Due Date", sortable: false, groupable: false,
+      render(id, row) {
+        return row instanceof AssignmentRow
+          ? <td key={id} colSpan={this.colSpan}>{row.assignment.due}</td>
+          : <td key={id} colSpan={this.colSpan}></td>
+      }
+    },
+    {label: "Score", sortable: false, groupable: false,
+      render(id, row) {
+        return row instanceof AssignmentRow
+          ? <td key={id} colSpan={this.colSpan}>{row.score}</td>
+          : <td key={id} colSpan={this.colSpan}></td>
+      }
+    }
   ];
   assignments?: AssignmentRow[];
 
@@ -92,58 +111,46 @@ export class UserRow implements Row<UserRow> {
     this.assignments = assignments;
   }
 
-  render(columns: Column<UserRow>[]): JSX.Element {
-    const columnMap :Map<string, Column<UserRow>> = new Map();
+  render(columns: Column[]): JSX.Element {
+    const columnMap :Map<string, Column> = new Map();
     columns
       .filter(column => column.hidden == false)
       .forEach(column => columnMap.set(column.key ?? '', column));
 
-    this.assignmentColumns[0].colSpan = columnMap.get('id') ? 1 : 0;
-    this.assignmentColumns[1].colSpan = columnMap.get('firstName') ? 1 : 0;
+    this.assignmentColumns[0].colSpan = columnMap.get('selector') ? 1 : 0;
+    this.assignmentColumns[1].colSpan = columnMap.get('id') ? 1 : 0;
+    this.assignmentColumns[2].colSpan = columnMap.get('firstName') ? 1 : 0;
 
     if (columnMap.get('middleName') && columnMap.get('lastName')) {
-      this.assignmentColumns[2].colSpan = 2;
+      this.assignmentColumns[3].colSpan = 2;
     } else if (columnMap.get('middleName') || columnMap.get('lastName')) {
-      this.assignmentColumns[2].colSpan = 1;
+      this.assignmentColumns[3].colSpan = 1;
     } else {
-      this.assignmentColumns[2].colSpan = 0;
+      this.assignmentColumns[3].colSpan = 0;
     }
     
-    this.assignmentColumns[3].colSpan = 0;
-    if (columnMap.get('grade')) this.assignmentColumns[3].colSpan++;
-    if (columnMap.get('age')) this.assignmentColumns[3].colSpan++;
-    if (columnMap.get('email')) this.assignmentColumns[3].colSpan++;    
+    this.assignmentColumns[4].colSpan = 0;
+    if (columnMap.get('grade')) this.assignmentColumns[4].colSpan++;
+    if (columnMap.get('age')) this.assignmentColumns[4].colSpan++;
+    if (columnMap.get('email')) this.assignmentColumns[4].colSpan++;    
 
     return (
       <React.Fragment key={this.id}>
         {
           <tr className="user-row">
             {
-              columns.map((column, columnIndex) => (
-                column.hidden !== true && (
-                  <td key={columnIndex}>{String(this[column.key as keyof this])}</td>
-                )
-              ))
+              columns.map((column, columnIndex) => 
+                column.hidden !== true && column.render(columnIndex, this)
+              )
             }
           </tr>
         }
         {
           <tr className="assignment-header">
             {
-              this.assignmentColumns[0].colSpan &&
-                (<td colSpan={this.assignmentColumns[0].colSpan}>ID</td>)
-            }
-            {
-              this.assignmentColumns[1].colSpan &&
-                (<td colSpan={this.assignmentColumns[1].colSpan}>Assignment Name</td>)
-            }
-            {
-              this.assignmentColumns[2].colSpan && 
-                (<td colSpan={this.assignmentColumns[2].colSpan}>Due Date</td>)
-            }
-            {
-              this.assignmentColumns[3].colSpan && 
-                (<td colSpan={this.assignmentColumns[3].colSpan}>Score</td>)
+              this.assignmentColumns.map((column, columnIndex) =>
+                <td key={columnIndex} colSpan={column.colSpan}>{column.label}</td>
+              )
             }
           </tr>
         }

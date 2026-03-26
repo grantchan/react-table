@@ -3,22 +3,22 @@ import { useState } from 'react';
 import type { Column } from './Column';
 import { countLeaves } from './Column';
 
-function Head<T>({ columns, sortby, onSortbyChange }: {
-  columns: Column<T>[];
+function Head({ columns, sortby, onSortbyChange }: {
+  columns: Column[];
   sortby?: {
-    column: keyof T | null;
+    column: Column | null;
     direction?: 'asc' | 'desc';
   };
-  onSortbyChange?: (newSortby: { column: keyof T | null }) => void
+  onSortbyChange?: (newSortby: { column: Column | null }) => void
 }) {
 
   // Table header rows and initial column widths.
-  const rows: Column<T>[][] = [];
+  const rows: Column[][] = [];
   const initalWidths: number[][] = [];
 
   let maxDepth = 0;
 
-  function buildRows(columns: Column<T>[], depth: number) {
+  function buildRows(columns: Column[], depth: number) {
     maxDepth = Math.max(maxDepth, depth);
 
     rows[depth] = rows[depth] || [];
@@ -89,10 +89,10 @@ function Head<T>({ columns, sortby, onSortbyChange }: {
                     {
                       col.sortable
                         ? <button 
-                            onClick={() => onSortbyChange?.({ column: col.key ?? null})}
+                            onClick={() => onSortbyChange?.({ column: col ?? null})}
                             className="sortable-header"
                           >
-                            {col.label} {sortby?.column === col.key ? (sortby?.direction === 'asc' ? '▲' : '▼') : ''}
+                            {col.label} {sortby?.column === col ? (sortby?.direction === 'asc' ? '▲' : '▼') : ''}
                           </button>
                         : col.label
                     }
