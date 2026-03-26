@@ -34,40 +34,53 @@ function App() {
       ])
   ];
 
-  const userIdColumn: Column<UserRow> = {
-    label: "ID", key: 'id', hidden: false, width: 50, sortable: true, groupable: false
+
+  const userIdColumn: Column = {
+    label: "ID", key: 'id', hidden: false, width: 50, sortable: true, groupable: false,
+    render: (id, row) => {
+      return (row instanceof UserRow)
+        ? <td key={id}>{row.id}</td>
+        : <td key={id}></td>
+    }
   };
 
-  const firstNameColumn: Column<UserRow> = {
-    label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false
+  const firstNameColumn: Column = {
+    label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.firstName}</td> : <td key={id}></td>
   };
 
-  const middleNameColumn: Column<UserRow> = {
-    label: "Middle", key: "middleName", hidden: false, width: 100, sortable: true, groupable: false
+  const middleNameColumn: Column = {
+    label: "Middle", key: "middleName", hidden: false, width: 100, sortable: true, groupable: false,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.middleName}</td> : <td key={id}></td>
   };
 
-  const lastNameColumn: Column<UserRow> = {
-    label: "Last", key: "lastName", hidden: false, width: 100, sortable: true, groupable: false
+  const lastNameColumn: Column = {
+    label: "Last", key: "lastName", hidden: false, width: 100, sortable: true, groupable: false,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.lastName}</td> : <td key={id}></td>
   };
 
-  const nameColumn: Column<UserRow> = { label: "Name",
-      children: [firstNameColumn, middleNameColumn, lastNameColumn]
+  const nameColumn: Column = { label: "Name",
+      children: [firstNameColumn, middleNameColumn, lastNameColumn],
+      render: (id, _row) => <td key={id}></td>
     };
 
-  const ageColumn: Column<UserRow> = {
-    label: "Age", key: 'age', hidden: false, width: 60, sortable: true, groupable: false
+  const ageColumn: Column = {
+    label: "Age", key: 'age', hidden: false, width: 60, sortable: true, groupable: false,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.age}</td> : <td key={id}></td>
   };
 
-  const gradeColumn: Column<UserRow> = {
-    label: "Grade", key: 'grade', hidden: true, width: 80, sortable: false, groupable: true
+  const gradeColumn: Column = {
+    label: "Grade", key: 'grade', hidden: true, width: 80, sortable: false, groupable: true,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.grade}</td> : <td key={id}></td>
   };
 
-  const emailColumn: Column<UserRow> = {
-    label: "Email", key: 'email', hidden: false, width: 250, sortable: false, groupable: false
+  const emailColumn: Column = {
+    label: "Email", key: 'email', hidden: false, width: 250, sortable: false, groupable: false,
+    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.email}</td> : <td key={id}></td>
   };
 
 
-  const [columns, setColumns] = useState<Column<UserRow>[]>([
+  const [columns, setColumns] = useState<Column[]>([
     userIdColumn, nameColumn, gradeColumn, ageColumn, emailColumn
   ]);
 
@@ -80,7 +93,7 @@ function App() {
         )
       )
     }}>hide/unhide</button>
-    <Table data={users} columns={columns} groupby={'grade'}></Table>
+    <Table data={users} columns={columns} groupby={gradeColumn}></Table>
     </>
   )
 }

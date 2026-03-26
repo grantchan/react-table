@@ -1,20 +1,23 @@
 
-import { type JSX } from 'react';
+import React, { type JSX } from 'react';
 import { type Column } from './Column';
-import type { Row } from './Row';
+import { type Row } from './Row';
+import { GroupRow } from './GroupRow';
 
-function Body<T extends Row<T>>({ columns, data, sortby, groupby }: {
-  columns: Column<T>[];
+function Body<T extends Row>({ columns, data, sortby, groupby, selectedIds, toggleRows }: {
+  columns: Column[];
   data: T[];
   sortby?: {
-    column: keyof T | null;
+    column: Column | null;
     direction?: 'asc' | 'desc';
   };
-  groupby?: keyof T;
+  groupby?: Column;
+  selectedIds: Set<number>;
+  toggleRows: (rowIds: number[]) => void;
 }) {
-  const columnRows: Column<T>[] = [];
+  const columnRows: Column[] = [];
 
-  function buildColumnRows(columns: Column<T>[]) {
+  function buildColumnRows(columns: Column[]) {
     columns
       .forEach(column => {
         if (column.key) {
@@ -36,8 +39,8 @@ function Body<T extends Row<T>>({ columns, data, sortby, groupby }: {
     const { column, direction = 'asc' } = sortby;
 
     sortedData.sort((a, b) => {
-      const valA = a[column];
-      const valB = b[column];
+      const valA = a[column.key as keyof T];
+      const valB = b[column.key as keyof T];
 
       // Handle null / undefined
       if (valA == null && valB == null) return 0;
@@ -66,11 +69,11 @@ function Body<T extends Row<T>>({ columns, data, sortby, groupby }: {
   let groupedData: Record<string, T[]> = { "": sortedData };
 
   if (groupby) {
-    const groupColumn = columns.find(column => column.key === groupby);
+    const groupColumn = columns.find(column => column.key === groupby.key);
 
     if (groupColumn?.groupable) {
       groupedData = groupedData[""].reduce((acc, item) => {
-        const groupValue = String(item[groupby]);
+        const groupValue = String(item[groupby.key as keyof T]);
 
         if (!acc[groupValue]) {
           acc[groupValue] = [];
@@ -84,19 +87,26 @@ function Body<T extends Row<T>>({ columns, data, sortby, groupby }: {
 
   function render(groupedData: Record<string, T[]>): JSX.Element {
     return (
-      <>
+      <React.Fragment>
         {
           Object.keys(groupedData).map((groupValue, groupIndex) => {
             const groupRows = groupedData[groupValue];
 
+            const groupHead = groupby
+              ? new GroupRow(
+                  groupIndex,
+                  groupby.label,
+                  groupValue,
+                  groupRows.map(row => row.id),
+                  selectedIds,
+                  toggleRows
+                )
+              : null;
+
             return (
               <tbody key={groupIndex}>
                 {
-                  groupValue !== '' && (<tr className='group-row'>
-                    <td colSpan={999}>
-                      {String(groupby)}: {groupValue}
-                    </td>
-                  </tr>)
+                  groupHead && groupHead.render(columnRows)
                 }
                 {
                   groupRows.map(row => row.render(columnRows))
@@ -105,7 +115,7 @@ function Body<T extends Row<T>>({ columns, data, sortby, groupby }: {
             )
           })
         }
-      </>
+      </React.Fragment>
     );
   }
 
