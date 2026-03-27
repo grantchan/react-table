@@ -5,7 +5,7 @@ import React from "react";
 export interface Row {
   readonly id: number;
   
-  render(columns: Column[]): JSX.Element;
+  render(columns: Column[], folded: boolean): JSX.Element;
 }
 
 
@@ -35,7 +35,7 @@ export class AssignmentRow implements Row {
     return this.assignment.id;
   }
 
-  render = (columns: Column[]): JSX.Element => {
+  render = (columns: Column[], _folded: boolean): JSX.Element => {
     return (
       <tr key={this.assignment.id}>
         {
@@ -59,6 +59,9 @@ export class UserRow implements Row {
   email: string;
 
   assignmentColumns: Column[] = [
+    {label: '', sortable: false, groupable: false,
+      render: (id, _row) => <td key={id}></td>
+    },
     {label: '', sortable: false, groupable: false,
       render: (id, _row) => <td key={id}></td>
     },
@@ -86,7 +89,7 @@ export class UserRow implements Row {
     {label: "Score", sortable: false, groupable: false,
       render(id, row) {
         return row instanceof AssignmentRow
-          ? <td key={id} colSpan={this.colSpan}>{row.score}</td>
+          ? <td className="text-align-center" key={id} colSpan={this.colSpan}>{row.score}</td>
           : <td key={id} colSpan={this.colSpan}></td>
       }
     }
@@ -111,51 +114,51 @@ export class UserRow implements Row {
     this.assignments = assignments;
   }
 
-  render(columns: Column[]): JSX.Element {
+  render(columns: Column[], folded: boolean): JSX.Element {
     const columnMap :Map<string, Column> = new Map();
     columns
       .filter(column => column.hidden == false)
       .forEach(column => columnMap.set(column.key ?? '', column));
 
     this.assignmentColumns[0].colSpan = columnMap.get('selector') ? 1 : 0;
-    this.assignmentColumns[1].colSpan = columnMap.get('id') ? 1 : 0;
-    this.assignmentColumns[2].colSpan = columnMap.get('firstName') ? 1 : 0;
+    this.assignmentColumns[1].colSpan = columnMap.get('toggle') ? 1 : 0;
+    this.assignmentColumns[2].colSpan = columnMap.get('id') ? 1 : 0;
+    this.assignmentColumns[3].colSpan = columnMap.get('firstName') ? 1 : 0;
 
     if (columnMap.get('middleName') && columnMap.get('lastName')) {
-      this.assignmentColumns[3].colSpan = 2;
+      this.assignmentColumns[4].colSpan = 2;
     } else if (columnMap.get('middleName') || columnMap.get('lastName')) {
-      this.assignmentColumns[3].colSpan = 1;
+      this.assignmentColumns[4].colSpan = 1;
     } else {
-      this.assignmentColumns[3].colSpan = 0;
+      this.assignmentColumns[4].colSpan = 0;
     }
     
-    this.assignmentColumns[4].colSpan = 0;
-    if (columnMap.get('grade')) this.assignmentColumns[4].colSpan++;
-    if (columnMap.get('age')) this.assignmentColumns[4].colSpan++;
-    if (columnMap.get('email')) this.assignmentColumns[4].colSpan++;    
+    this.assignmentColumns[5].colSpan = 0;
+    if (columnMap.get('grade')) this.assignmentColumns[5].colSpan++;
+    if (columnMap.get('age')) this.assignmentColumns[5].colSpan++;
+    if (columnMap.get('email')) this.assignmentColumns[5].colSpan++;    
 
     return (
       <React.Fragment key={this.id}>
+        <tr className="user-row">
+          {
+            columns.map((column, columnIndex) => 
+              column.hidden !== true && column.render(columnIndex, this)
+            )
+          }
+        </tr>
         {
-          <tr className="user-row">
-            {
-              columns.map((column, columnIndex) => 
-                column.hidden !== true && column.render(columnIndex, this)
-              )
-            }
-          </tr>
-        }
-        {
-          <tr className="assignment-header">
+          !folded && 
+            (<tr className="assignment-header">
             {
               this.assignmentColumns.map((column, columnIndex) =>
                 <td key={columnIndex} colSpan={column.colSpan}>{column.label}</td>
               )
             }
-          </tr>
+            </tr>)
         }
         {
-          this.assignments?.map(asm => asm.render(this.assignmentColumns))
+          !folded && this.assignments?.map(asm => asm.render(this.assignmentColumns, false))
         }
       </React.Fragment>
     );
