@@ -37,7 +37,7 @@ th > button.sortable-header {
 }
 
 tr.group-row {
-  background-color: #ebf7e8;
+  background-color: #fff6f0;
 }
 
 
@@ -61,7 +61,13 @@ tr.group-row > td input {
 
 
 tr.user-row {
-  background-color: #fffff2;
+  background-color: #f9fff2;
+}
+
+tr.user-row td img {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
 }
 
 tr.assignment-header {
@@ -84,3 +90,4 @@ tr.assignment-header > td {
 .text-align-center {
   text-align: center;
 }
+

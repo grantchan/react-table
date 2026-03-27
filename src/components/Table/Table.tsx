@@ -1,3 +1,6 @@
+import plusSvg from '../../assets/plus-square.svg';
+import minusSvg from '../../assets/minus-square.svg';
+
 import { useState } from 'react';
 
 import type { Column } from './Column';
@@ -6,7 +9,7 @@ import Head from './Head';
 import Body from './Body';
 
 import './Table.css';
-import type { Row } from './Row';
+import { UserRow, type Row } from './Row';
 
 function Table<T extends Row>({ data, columns, groupby }: {
   data: T[];
@@ -36,7 +39,7 @@ function Table<T extends Row>({ data, columns, groupby }: {
     });
   }
 
-  const [selectedIds, setSelectedIds] = useState<Set<number>> (new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<number>> (new Set<number>());
 
   function toggleRow(id: number) {
     setSelectedIds(prev => {
@@ -80,21 +83,53 @@ function Table<T extends Row>({ data, columns, groupby }: {
       </td>
   }
 
+  const [foldedIds, setFoldedIds] = useState<Set<number>>(new Set<number>())
+
+  function toggleFold(id: number) {
+    setFoldedIds(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  }
+
+  const toggleColumn: Column = {
+    label: '', key: 'toggle', hidden: false, width: 25, sortable: false, groupable: false,
+    render: (id, row) => {
+      if (!(row instanceof UserRow)) return <td key={id}></td>
+
+      return (
+        <td key={id}>
+          <div className='flex-center'>
+            { foldedIds.has(row.id)
+                ? <img src={plusSvg} onClick={() => toggleFold(row.id)} />
+                : <img src={minusSvg} onClick={() => toggleFold(row.id)} />}
+          </div>
+        </td>
+      )
+    }
+  }
+
   return (
     <table>
       <Head
-        columns={[selectorColumn, ...columns]}
+        columns={[selectorColumn, toggleColumn, ...columns]}
         sortby={sortby}
         onSortbyChange={handleSortbyChange}
       />
 
       <Body
-        columns={[selectorColumn, ...columns]}
+        columns={[selectorColumn, toggleColumn, ...columns]}
         data={data}
         sortby={sortby}
         groupby={groupby}
         selectedIds={selectedIds}
         toggleRows={toggleRows}
+        foldedIds={foldedIds}
       />
     </table>
   );

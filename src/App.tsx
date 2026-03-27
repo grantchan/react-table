@@ -8,8 +8,8 @@ import { useState } from 'react';
 
 function App() {
 
-  const sorting = new Assignment(1001, 'sorting', new Date('2026-02-01').toLocaleString());
-  const searching = new Assignment(1002, 'searching', new Date('2026-02-28').toLocaleString());
+  const sorting = new Assignment(1001, 'Sorting', new Date('2026-02-01').toLocaleString());
+  const searching = new Assignment(1002, 'Searching', new Date('2026-02-28').toLocaleString());
 
   const users: UserRow[] = [
     new UserRow(1, "Alice", "Rose", "Williams", 28, 1, "alice@example.com",
@@ -35,13 +35,14 @@ function App() {
   ];
 
 
+
   const userIdColumn: Column = {
     label: "ID", key: 'id', hidden: false, width: 50, sortable: true, groupable: false,
-    render: (id, row) => {
-      return (row instanceof UserRow)
-        ? <td key={id}>{row.id}</td>
+    render: (id, row) => (
+      (row instanceof UserRow)
+        ? <td className="text-align-center" key={id}>{row.id}</td>
         : <td key={id}></td>
-    }
+    )
   };
 
   const firstNameColumn: Column = {
@@ -75,7 +76,7 @@ function App() {
   };
 
   const emailColumn: Column = {
-    label: "Email", key: 'email', hidden: false, width: 250, sortable: false, groupable: false,
+    label: "Email", key: 'email', hidden: false, width: 200, sortable: false, groupable: false,
     render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.email}</td> : <td key={id}></td>
   };
 

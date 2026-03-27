@@ -1,10 +1,10 @@
 
-import React, { type JSX } from 'react';
+import React from 'react';
 import { type Column } from './Column';
 import { type Row } from './Row';
-import { GroupRow } from './GroupRow';
+import GroupRow from './GroupRow';
 
-function Body<T extends Row>({ columns, data, sortby, groupby, selectedIds, toggleRows }: {
+function Body<T extends Row>({ columns, data, sortby, groupby: groupBy, selectedIds, toggleRows, foldedIds }: {
   columns: Column[];
   data: T[];
   sortby?: {
@@ -14,6 +14,7 @@ function Body<T extends Row>({ columns, data, sortby, groupby, selectedIds, togg
   groupby?: Column;
   selectedIds: Set<number>;
   toggleRows: (rowIds: number[]) => void;
+  foldedIds: Set<number>;
 }) {
   const columnRows: Column[] = [];
 
@@ -68,12 +69,12 @@ function Body<T extends Row>({ columns, data, sortby, groupby, selectedIds, togg
   // group data
   let groupedData: Record<string, T[]> = { "": sortedData };
 
-  if (groupby) {
-    const groupColumn = columns.find(column => column.key === groupby.key);
+  if (groupBy) {
+    const groupColumn = columns.find(column => column.key === groupBy.key);
 
     if (groupColumn?.groupable) {
       groupedData = groupedData[""].reduce((acc, item) => {
-        const groupValue = String(item[groupby.key as keyof T]);
+        const groupValue = String(item[groupBy.key as keyof T]);
 
         if (!acc[groupValue]) {
           acc[groupValue] = [];
@@ -85,41 +86,35 @@ function Body<T extends Row>({ columns, data, sortby, groupby, selectedIds, togg
     }
   }
 
-  function render(groupedData: Record<string, T[]>): JSX.Element {
-    return (
-      <React.Fragment>
-        {
-          Object.keys(groupedData).map((groupValue, groupIndex) => {
-            const groupRows = groupedData[groupValue];
+  return (
+    <React.Fragment>
+      {
+        Object.keys(groupedData).map((groupValue, groupIndex) => {
+          const groupRows = groupedData[groupValue];
 
-            const groupHead = groupby
-              ? new GroupRow(
-                  groupIndex,
-                  groupby.label,
-                  groupValue,
-                  groupRows.map(row => row.id),
-                  selectedIds,
-                  toggleRows
+          return (
+            <tbody key={groupIndex}>
+              {
+                groupBy && (
+                  <GroupRow
+                    groupLabel={groupBy.label}
+                    groupValue={groupValue}
+                    rowIds={groupRows.map(row => row.id)}
+                    selectedIds={selectedIds}
+                    toggleRows={toggleRows}
+                  />
                 )
-              : null;
+              }
+              {
+                groupRows.map(row => row.render(columnRows, foldedIds.has(row.id)))
+              }
+            </tbody>
+          )
+        })
+      }
+    </React.Fragment>
+  );
 
-            return (
-              <tbody key={groupIndex}>
-                {
-                  groupHead && groupHead.render(columnRows)
-                }
-                {
-                  groupRows.map(row => row.render(columnRows))
-                }
-              </tbody>
-            )
-          })
-        }
-      </React.Fragment>
-    );
-  }
-
-  return render(groupedData);
 }
 
 export default Body;
