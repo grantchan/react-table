@@ -39,8 +39,10 @@ export class AssignmentRow implements Row {
     return (
       <tr key={this.assignment.id}>
         {
-          columns.map((column, columnIndex) => 
-            (column.colSpan && column.colSpan > 0) && (column.render(columnIndex, this))
+          columns
+            .filter(column => column.colSpan && column.colSpan > 0)
+            .map((column, columnIndex) => 
+              column.render(columnIndex, this)
           )
         }
       </tr>
@@ -148,17 +150,20 @@ export class UserRow implements Row {
           }
         </tr>
         {
-          !folded && 
-            (<tr className="assignment-header">
-            {
-              this.assignmentColumns.map((column, columnIndex) =>
-                <td key={columnIndex} colSpan={column.colSpan}>{column.label}</td>
-              )
-            }
-            </tr>)
+          (!folded) && (
+            <tr className="assignment-header">
+              {
+                this.assignmentColumns
+                  .filter(column => column.colSpan && column.colSpan > 0)
+                  .map((column, columnIndex) => 
+                    <td key={columnIndex} colSpan={column.colSpan}>{column.label}</td>
+                )
+              }
+            </tr>
+          )
         }
         {
-          !folded && this.assignments?.map(asm => asm.render(this.assignmentColumns, false))
+          (!folded) && this.assignments?.map(asm => asm.render(this.assignmentColumns, false))
         }
       </React.Fragment>
     );

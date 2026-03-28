@@ -2,6 +2,13 @@ table {
   border-collapse: collapse;
 }
 
+caption {
+  border: 1px solid #c4bfbf;
+  border-bottom: none;
+}
+
+
+
 thead {
   background-color: #e9f1ff;
 }
@@ -91,3 +98,38 @@ tr.assignment-header > td {
   text-align: center;
 }
 
+.toolbar {
+  display: flex;
+  margin: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.hamburger {
+  padding: 0 4px 1px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+.dropdown-item:hover {
+  background-color: #efefef;
+}

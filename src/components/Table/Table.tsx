@@ -5,15 +5,17 @@ import { useState } from 'react';
 
 import type { Column } from './Column';
 
+import Toolbar from './Toolbar'
 import Head from './Head';
 import Body from './Body';
 
 import './Table.css';
 import { UserRow, type Row } from './Row';
 
-function Table<T extends Row>({ data, columns, groupby }: {
+function Table<T extends Row>({ data, columns, setColumns, groupby }: {
   data: T[];
   columns: Column[];
+  setColumns: React.Dispatch<React.SetStateAction<Column[]>>;
   groupby?: Column;
 }) {
   const [sortby, setSortby] = useState<{
@@ -116,6 +118,7 @@ function Table<T extends Row>({ data, columns, groupby }: {
 
   return (
     <table>
+      <Toolbar columns={columns} setColumns={setColumns} />
       <Head
         columns={[selectorColumn, toggleColumn, ...columns]}
         sortby={sortby}

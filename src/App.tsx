@@ -4,9 +4,10 @@ import { UserRow, Assignment, AssignmentRow } from './components/Table/Row';
 import type { Column } from './components/Table/Column';
 
 import './App.css';
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 function App() {
+
 
   const sorting = new Assignment(1001, 'Sorting', new Date('2026-02-01').toLocaleString());
   const searching = new Assignment(1002, 'Searching', new Date('2026-02-28').toLocaleString());
@@ -76,7 +77,7 @@ function App() {
   };
 
   const emailColumn: Column = {
-    label: "Email", key: 'email', hidden: false, width: 200, sortable: false, groupable: false,
+    label: "Email", key: 'email', hidden: false, width: 220, sortable: false, groupable: false,
     render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.email}</td> : <td key={id}></td>
   };
 
@@ -86,16 +87,9 @@ function App() {
   ]);
 
   return (
-    <>
-    <button onClick={() => {
-      setColumns(prev =>
-        prev.map(col =>
-          col.key === 'grade' ? {...col, hidden: !col.hidden} : col
-        )
-      )
-    }}>hide/unhide</button>
-    <Table data={users} columns={columns} groupby={gradeColumn}></Table>
-    </>
+    <React.Fragment>
+      <Table data={users} columns={columns} setColumns={setColumns} groupby={gradeColumn}></Table>
+    </React.Fragment>
   )
 }
 
