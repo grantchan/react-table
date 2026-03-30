@@ -1,95 +1,64 @@
 
 import Table from './components/Table/Table';
-import { UserRow, Assignment, AssignmentRow } from './components/Table/Row';
-import type { Column } from './components/Table/Column';
 
 import './App.css';
-import React, { useState } from 'react';
+import type { User } from './components/Table/UserRow';
+import UserRow from './components/Table/UserRow';
+import type { Column } from './components/Table/Column';
 
 function App() {
 
-
-  const sorting = new Assignment(1001, 'Sorting', new Date('2026-02-01').toLocaleString());
-  const searching = new Assignment(1002, 'Searching', new Date('2026-02-28').toLocaleString());
-
-  const users: UserRow[] = [
-    new UserRow(1, "Alice", "Rose", "Williams", 28, 1, "alice@example.com",
-      [
-        new AssignmentRow(sorting, 80), new AssignmentRow(searching, 82)
-      ]),
-    new UserRow(2, "Bob", "Lee", "Johnson", 34, 2, "bob@example.com", 
-      [
-        new AssignmentRow(sorting, 76), new AssignmentRow(searching, 84)
-      ]),
-    new UserRow(3, "Charlie", "Jane", "Anderson", 25, 2, "charlie@example.com", 
-      [
-        new AssignmentRow(sorting, 88)
-      ]),
-    new UserRow(4, "David", "Max", "Harris", 50, 1, "david@example.com",
-      [
-        new AssignmentRow(searching, 78)
-      ]),
-    new UserRow(5, "Evelyn", "Marie", "Clark", 41, 2, "evelyn@example.com",
-      [
-        new AssignmentRow(searching, 74)
-      ])
+  const users: User[] = [
+    {
+      id: 1, firstName: "Alice", middleName: "Rose", lastName: "Williams", grade: 1, age: 28, email: "alice@example.com",
+      assignments: [
+        {id: 1001, name: 'Sorting', due: new Date('2026-02-01').toLocaleString(), score: 80},
+        {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 82}
+      ]
+    },
+    {
+      id: 2, firstName: "Bob", middleName: "Lee", lastName: "Johnson", grade: 2, age: 34, email: "bob@example.com",
+      assignments: [
+        {id: 1001, name: 'Sorting', due: new Date('2026-02-01').toLocaleString(), score: 76},
+        {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 84}
+      ]
+    },
+    {
+      id: 3, firstName: "Charlie", middleName: "Jane", lastName: "Anderson", grade: 2, age: 25, email: "charlie@example.com",
+      assignments: [
+        {id: 1001, name: 'Sorting', due: new Date('2026-02-01').toLocaleString(), score: 88}
+      ]
+    },
+    {
+      id: 4, firstName: "David", middleName: "Max", lastName: "Harris", grade: 1, age: 50, email: "david@example.com",
+      assignments: [
+        {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 78}
+      ]
+    },
+    {
+      id: 5, firstName: "Evelyn", middleName: "Marie", lastName: "Clark", grade: 2, age: 41, email: "evelyn@example.com",
+      assignments: [
+        {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 74}
+      ]
+    }
   ];
 
-
-
-  const userIdColumn: Column = {
-    label: "ID", key: 'id', hidden: false, width: 50, sortable: true, groupable: false,
-    render: (id, row) => (
-      (row instanceof UserRow)
-        ? <td className="text-align-center" key={id}>{row.id}</td>
-        : <td key={id}></td>
-    )
-  };
-
-  const firstNameColumn: Column = {
-    label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.firstName}</td> : <td key={id}></td>
-  };
-
-  const middleNameColumn: Column = {
-    label: "Middle", key: "middleName", hidden: false, width: 100, sortable: true, groupable: false,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.middleName}</td> : <td key={id}></td>
-  };
-
-  const lastNameColumn: Column = {
-    label: "Last", key: "lastName", hidden: false, width: 100, sortable: true, groupable: false,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.lastName}</td> : <td key={id}></td>
-  };
-
-  const nameColumn: Column = { label: "Name",
-      children: [firstNameColumn, middleNameColumn, lastNameColumn],
-      render: (id, _row) => <td key={id}></td>
-    };
-
-  const ageColumn: Column = {
-    label: "Age", key: 'age', hidden: false, width: 60, sortable: true, groupable: false,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.age}</td> : <td key={id}></td>
-  };
-
-  const gradeColumn: Column = {
-    label: "Grade", key: 'grade', hidden: true, width: 80, sortable: false, groupable: true,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.grade}</td> : <td key={id}></td>
-  };
-
-  const emailColumn: Column = {
-    label: "Email", key: 'email', hidden: false, width: 220, sortable: false, groupable: false,
-    render: (id, row) => (row instanceof UserRow) ? <td key={id}>{row.email}</td> : <td key={id}></td>
-  };
-
-
-  const [columns, setColumns] = useState<Column[]>([
-    userIdColumn, nameColumn, gradeColumn, ageColumn, emailColumn
-  ]);
+  const columns: Column<User, Exclude<keyof User, "assignments">>[] = [
+    { label: "ID", key: "id", hidden: false, width: 50, sortable: true, groupable: false },
+    {
+      label: "Name", hidden: false, children: [
+        { label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false },
+        { label: "Middle", key: "middleName", hidden: false, width: 100, sortable: true, groupable: false },
+        { label: "Last", key: "lastName", hidden: false, width: 200, sortable: true, groupable: false }
+      ]
+    },
+    { label: "Grade", key: "grade", hidden: true, width: 80, sortable: false, groupable: true },
+    { label: "Age", key: "age", hidden: false, sortable: true, groupable: false },
+    { label: "Email", key: "email", hidden: false, width: 220, sortable: false, groupable: false }
+  ];
 
   return (
-    <React.Fragment>
-      <Table data={users} columns={columns} setColumns={setColumns} groupby={gradeColumn}></Table>
-    </React.Fragment>
+    <Table data={users} Row={UserRow} columns={columns} />
   )
 }
 

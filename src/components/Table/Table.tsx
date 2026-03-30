@@ -1,6 +1,3 @@
-import plusSvg from '../../assets/plus-square.svg';
-import minusSvg from '../../assets/minus-square.svg';
-
 import { useState } from 'react';
 
 import type { Column } from './Column';
@@ -10,32 +7,39 @@ import Head from './Head';
 import Body from './Body';
 
 import './Table.css';
-import { UserRow, type Row } from './Row';
 
-function Table<T extends Row>({ data, columns, setColumns, groupby }: {
-  data: T[];
-  columns: Column[];
-  setColumns: React.Dispatch<React.SetStateAction<Column[]>>;
-  groupby?: Column;
-}) {
-  const [sortby, setSortby] = useState<{
-    column: Column | null,
+function Table <
+  T extends {id: number},
+  K extends keyof T
+> ({
+   data,
+   Row,
+   columns
+  }: {
+    data: T[];
+    Row: React.ComponentType<{data: T, columns: Column<T, K>[], foldedIds: Set<number>}>;
+    columns: Column<T, K>[];
+  }) {
+  const [dataColumns, setDataColumns] = useState<Column<T, K>[]>(columns);
+
+  const [sortBy, setSortBy] = useState<{
+    column: Column<T, K> | null,
     direction: 'asc' | 'desc'
   }> ({
     column: null,
     direction: 'asc'
   });
 
-  function handleSortbyChange(newSortby: { column: Column | null }) {
-    setSortby((prev) => {
-      if (prev.column === newSortby.column) {
+  function handleSortbyChange(newSortBy: { column: Column<T, K> | null }) {
+    setSortBy((prev) => {
+      if (prev.column === newSortBy.column) {
         return {
           column: prev.column,
           direction: prev.direction === 'asc' ? 'desc' : 'asc'
         };
       }
       return {
-        column: newSortby.column,
+        column: newSortBy.column,
         direction: 'asc'
       };
     });
@@ -55,34 +59,14 @@ function Table<T extends Row>({ data, columns, setColumns, groupby }: {
     });
   }
 
-  function toggleRows(rowIds: number[]) {
-    setSelectedIds(prev => {
-      const newSet = new Set(prev);
-      const allSelected = rowIds.every(id => selectedIds.has(id));
-
-      rowIds.forEach(id => {
-        if (allSelected) {
-          newSet.delete(id);
-        } else {
-          newSet.add(id);
-        }        
-      });
-      return newSet;
-    })
-  }
-
-  const selectorColumn: Column = {
-    label: '', key: 'selector', hidden: false, width: 25, sortable: false, groupable: false,
-    render: (id, row) => 
-      <td key={id}>
-        <div className='flex-center'>
-          <input
-            type="checkbox"
-            checked={selectedIds.has(row.id)}
-            onChange={() => toggleRow(row.id)}
-          />
-        </div>
-      </td>
+  const selectColumn: Column<T, any> = {
+    label: '', key: 'select', hidden: false, width: 23, sortable: false, groupable: false,
+    render: (row: T) =>
+      <input
+        type="checkbox"
+        checked={selectedIds.has(row.id)}
+        onChange={() => toggleRow(row.id)}
+      />
   }
 
   const [foldedIds, setFoldedIds] = useState<Set<number>>(new Set<number>())
@@ -99,39 +83,31 @@ function Table<T extends Row>({ data, columns, setColumns, groupby }: {
     });
   }
 
-  const toggleColumn: Column = {
-    label: '', key: 'toggle', hidden: false, width: 25, sortable: false, groupable: false,
-    render: (id, row) => {
-      if (!(row instanceof UserRow)) return <td key={id}></td>
-
-      return (
-        <td key={id}>
-          <div className='flex-center'>
-            { foldedIds.has(row.id)
-                ? <img src={plusSvg} onClick={() => toggleFold(row.id)} />
-                : <img src={minusSvg} onClick={() => toggleFold(row.id)} />}
-          </div>
-        </td>
-      )
-    }
+  const foldColumn: Column<any, any> = {
+    label: '', key: 'fold', hidden: false, width: 23, sortable: false, groupable: false,
+    render: (row: T) => 
+      foldedIds.has(row.id)
+          ? <button onClick={() => toggleFold(row.id)}>&#8862;</button>
+          : <button onClick={() => toggleFold(row.id)}>&#8863;</button>
   }
 
   return (
     <table>
-      <Toolbar columns={columns} setColumns={setColumns} />
+      <Toolbar columns={dataColumns} setColumns={setDataColumns} />
       <Head
-        columns={[selectorColumn, toggleColumn, ...columns]}
-        sortby={sortby}
-        onSortbyChange={handleSortbyChange}
+        columns={[selectColumn, foldColumn, ...dataColumns]}
+        sortBy={sortBy}
+        onSortByChange={handleSortbyChange}
       />
 
       <Body
-        columns={[selectorColumn, toggleColumn, ...columns]}
         data={data}
-        sortby={sortby}
-        groupby={groupby}
+        columns={[selectColumn, foldColumn, ...dataColumns]}
+        Row={Row}
+        sortBy={sortBy}
+        groupBy={columns[2]}
         selectedIds={selectedIds}
-        toggleRows={toggleRows}
+        setSelectedIds={setSelectedIds}
         foldedIds={foldedIds}
       />
     </table>

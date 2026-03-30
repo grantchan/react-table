@@ -3,22 +3,28 @@ import { useState } from 'react';
 import type { Column } from './Column';
 import { countLeaves } from './Column';
 
-function Head({ columns, sortby, onSortbyChange }: {
-  columns: Column[];
-  sortby?: {
-    column: Column | null;
-    direction?: 'asc' | 'desc';
-  };
-  onSortbyChange?: (newSortby: { column: Column | null }) => void
-}) {
-
+function Head <
+  T extends {id: number},
+  K extends keyof T
+> ({
+   columns,
+   sortBy,
+   onSortByChange
+ }: {
+   columns: Column<T, K>[];
+   sortBy?: {
+     column: Column<T, K> | null;
+     direction?: 'asc' | 'desc';
+   };
+   onSortByChange?: (newSortBy: { column: Column<T, K> | null }) => void
+ }) {
   // Table header rows and initial column widths.
-  const rows: Column[][] = [];
+  const rows: Column<T, K>[][] = [];
   const initalWidths: number[][] = [];
 
   let maxDepth = 0;
 
-  function buildRows(columns: Column[], depth: number) {
+  function buildRows(columns: Column<T, K>[], depth: number) {
     maxDepth = Math.max(maxDepth, depth);
 
     rows[depth] = rows[depth] || [];
@@ -74,6 +80,9 @@ function Head({ columns, sortby, onSortbyChange }: {
             {
               row.map((col, colIndex) => {
                 const colSpan = countLeaves(col);
+                
+                if (colSpan === 0) return;
+
                 const rowSpan =
                   (col.children && col.children.length > 0 && col.label !== col.children[0].label)
                     ? 1
@@ -89,10 +98,10 @@ function Head({ columns, sortby, onSortbyChange }: {
                     {
                       col.sortable
                         ? <button 
-                            onClick={() => onSortbyChange?.({ column: col ?? null})}
+                            onClick={() => onSortByChange?.({ column: col ?? null})}
                             className="sortable-header"
                           >
-                            {col.label} {sortby?.column === col ? (sortby?.direction === 'asc' ? '▲' : '▼') : ''}
+                            {col.label} {sortBy?.column === col ? (sortBy?.direction === 'asc' ? '▲' : '▼') : ''}
                           </button>
                         : col.label
                     }
