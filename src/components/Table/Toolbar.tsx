@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Column } from "./Column";
 
 function Toolbar <
@@ -48,6 +48,22 @@ function Toolbar <
   }
   dfs(columns);
 
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <caption>
       <div className='toolbar'>
@@ -57,7 +73,7 @@ function Toolbar <
 
         {
           open && (
-            <div className="dropdown">
+            <div className="dropdown" ref={dropdownRef}>
               {
                 dataColumns.map((column, i) =>
                     column.key && (
