@@ -1,45 +1,43 @@
 
 import React from 'react';
 import { type Column } from './Column';
-import { type Row } from './Row';
 import GroupRow from './GroupRow';
 
-function Body<T extends Row>({ columns, data, sortby, groupby: groupBy, selectedIds, toggleRows, foldedIds }: {
-  columns: Column[];
-  data: T[];
-  sortby?: {
-    column: Column | null;
-    direction?: 'asc' | 'desc';
-  };
-  groupby?: Column;
-  selectedIds: Set<number>;
-  toggleRows: (rowIds: number[]) => void;
-  foldedIds: Set<number>;
-}) {
-  const columnRows: Column[] = [];
-
-  function buildColumnRows(columns: Column[]) {
-    columns
-      .forEach(column => {
-        if (column.key) {
-          columnRows.push(column);
-        }
-
-        if (column.children && column.children.length > 0) {
-          buildColumnRows(column.children);
-        }
-      });
-  }
-  buildColumnRows(columns);
-
+function Body <
+  T extends {id: number},
+  K extends keyof T
+> ({
+   data,
+   columns,
+   Row,
+   sortBy,
+   groupBy,
+   selectedIds,
+   setSelectedIds,
+   foldedIds
+  }: {
+    data: T[];
+    columns: Column<T, K>[];
+    Row: React.ComponentType<{data: T, columns: Column<T, K>[], foldedIds: Set<number>}>;
+    sortBy?: {
+      column: Column<T, K> | null;
+      direction?: 'asc' | 'desc';
+    };
+    groupBy?: Column<T, K>;
+    selectedIds: Set<number>;
+    setSelectedIds: React.Dispatch<React.SetStateAction<Set<number>>>;
+    foldedIds: Set<number>;
+  }) {
 
   // sort data
   let sortedData = [...data];
 
-  if (sortby?.column) {
-    const { column, direction = 'asc' } = sortby;
+  if (sortBy?.column) {
+    const { column, direction = 'asc' } = sortBy;
 
     sortedData.sort((a, b) => {
+      if (!column.key) return 0;
+
       const valA = a[column.key as keyof T];
       const valB = b[column.key as keyof T];
 
@@ -65,16 +63,13 @@ function Body<T extends Row>({ columns, data, sortby, groupby: groupBy, selected
     });
   }
 
-
   // group data
   let groupedData: Record<string, T[]> = { "": sortedData };
 
   if (groupBy) {
-    const groupColumn = columns.find(column => column.key === groupBy.key);
-
-    if (groupColumn?.groupable) {
+    if (groupBy.groupable) {
       groupedData = groupedData[""].reduce((acc, item) => {
-        const groupValue = String(item[groupBy.key as keyof T]);
+        const groupValue = String(item[groupBy.key as K]);
 
         if (!acc[groupValue]) {
           acc[groupValue] = [];
@@ -89,27 +84,27 @@ function Body<T extends Row>({ columns, data, sortby, groupby: groupBy, selected
   return (
     <React.Fragment>
       {
-        Object.keys(groupedData).map((groupValue, groupIndex) => {
+        Object.keys(groupedData).map((groupValue, i) => {
           const groupRows = groupedData[groupValue];
 
-          return (
-            <tbody key={groupIndex}>
-              {
-                groupBy && (
-                  <GroupRow
-                    groupLabel={groupBy.label}
-                    groupValue={groupValue}
-                    rowIds={groupRows.map(row => row.id)}
-                    selectedIds={selectedIds}
-                    toggleRows={toggleRows}
-                  />
+          return <tbody key={i}>
+            {
+              (groupBy && groupBy.groupable) && (
+                <GroupRow
+                  groupLabel={groupBy.label}
+                  groupValue={groupValue}
+                  rowIds={groupRows.map(row => row.id)}
+                  selectedIds={selectedIds}
+                  setSelectedIds={setSelectedIds}
+                />
+              )
+            }
+            {
+              groupRows.map(row =>
+                  <Row key={row.id} data={row} columns={columns} foldedIds={foldedIds} />
                 )
-              }
-              {
-                groupRows.map(row => row.render(columnRows, foldedIds.has(row.id)))
-              }
-            </tbody>
-          )
+            }
+          </tbody>
         })
       }
     </React.Fragment>

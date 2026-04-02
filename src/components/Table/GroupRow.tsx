@@ -1,18 +1,34 @@
 
-function GroupRow({groupLabel, groupValue, rowIds, selectedIds, toggleRows}: {
+function GroupRow({groupLabel, groupValue, rowIds, selectedIds, setSelectedIds}: {
   groupLabel: string;
   groupValue: string;
   rowIds: number[];
   selectedIds: Set<number>;
-  toggleRows: (rowIds: number[]) => void
+  setSelectedIds: React.Dispatch<React.SetStateAction<Set<number>>>;
 }) {
   const allSelected = rowIds.every(id => selectedIds.has(id));
   const partiallySelected = rowIds.some(id => selectedIds.has(id)) && !allSelected;
 
+  function toggleRows(rowIds: number[]) {
+    setSelectedIds(prev => {
+      const newSet = new Set(prev);
+      const allSelected = rowIds.every(id => prev.has(id));
+
+      rowIds.forEach(id => {
+        if (allSelected) {
+          newSet.delete(id);
+        } else {
+          newSet.add(id);
+        }        
+      });
+      return newSet;
+    })
+  }
+
   return (
     <tr className='group-row'>
-      <td>
-        <div className='flex-center'>
+      <td colSpan={999}>
+        <label>
           <input type="checkbox"
             checked={rowIds.every(id => selectedIds.has(id))}
             ref={el => {
@@ -22,10 +38,8 @@ function GroupRow({groupLabel, groupValue, rowIds, selectedIds, toggleRows}: {
             }}
             onChange={() => toggleRows(rowIds)}
           />
-        </div>
-      </td>
-      <td colSpan={999}>
-        {groupLabel}: {groupValue}
+          {groupLabel}: {groupValue}
+        </label>
       </td>
     </tr>
   );

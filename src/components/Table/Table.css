@@ -14,7 +14,7 @@ thead {
 }
 
 th, td {
-  border: 1px solid #c4bfbf;
+  border: 1px solid #d6d4d4;
 }
 
 th {
@@ -49,21 +49,9 @@ tr.group-row {
 
 
 tr.group-row > td {
-  font-size: 75%;
+  font-size: 85%;
   font-weight: bold;
   text-transform: uppercase;
-}
-
-tr.group-row > td:first-child {
-  border-right: none;
-}
-tr.group-row > td:nth-child(2) {
-  border-left: none;
-  padding-top: 3px;
-}
-
-tr.group-row > td input {
-  margin: 0;
 }
 
 
@@ -71,9 +59,11 @@ tr.user-row {
   background-color: #f9fff2;
 }
 
-tr.user-row td img {
-  width: 15px;
-  height: 15px;
+tr.user-row td button {
+  border: none;
+  background: none;
+  color: #606060;
+  font-size: 91%;
   cursor: pointer;
 }
 
@@ -83,9 +73,11 @@ tr.assignment-header {
 }
 
 tr.assignment-header > td {
-  padding: 2px 0 0 1px;
-  font-size: 85%;
   font-weight: bold;
+}
+
+tr.assignment-row > td:last-child {
+  text-align: center;
 }
 
 .flex-center {
@@ -94,16 +86,20 @@ tr.assignment-header > td {
   justify-content: center;
 }
 
-.text-align-center {
-  text-align: center;
-}
-
 .toolbar {
   display: flex;
   margin: .5rem;
   align-items: center;
   justify-content: space-between;
   position: relative;
+}
+
+.toolbar input[type="text"] {
+  padding: 2px;
+}
+
+.toolbar input[type="text"]:focus {
+  outline: none;
 }
 
 .hamburger {

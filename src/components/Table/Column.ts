@@ -1,10 +1,8 @@
-import type { JSX } from "react";
-import type { Row } from "./Row";
 
-export interface Column {
+export interface Column<T extends {id: number}, K extends keyof T> {
   label: string;
 
-  key?: string;
+  key?: K;
   colSpan?: number;
 
   hidden?: boolean;
@@ -12,15 +10,18 @@ export interface Column {
   sortable?: boolean;
   groupable?: boolean;
 
-  children?: Column[];
+  children?: Column<T, K>[];
 
-  render(id: number, row: Row): JSX.Element;
+  render?: (data: T) => React.ReactElement;
 }
 
-export function countLeaves(col: Column): number {
-  if (!col.children || col.children.length === 0) return 1;
+export function countLeaves <
+  T extends {id: number},
+  K extends keyof T
+> (column: Column<T, K>): number {
+  if (column.hidden) return 0;
 
-  return col.children
-    .filter(child => child.hidden !== true)
-    .reduce((sum, child) => sum + countLeaves(child), 0);
+  if (!column.children || column.children.length === 0) return 1;
+
+  return column.children.reduce((sum, child) => sum + countLeaves(child), 0);
 }
