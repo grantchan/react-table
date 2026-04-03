@@ -1,6 +1,7 @@
-
 import React from 'react';
-import { type Column } from './Column';
+
+import type { Column } from './Column';
+
 import GroupRow from './GroupRow';
 
 function Body <

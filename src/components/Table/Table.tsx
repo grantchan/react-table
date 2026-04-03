@@ -5,6 +5,7 @@ import type { Column } from './Column';
 import Toolbar from './Toolbar'
 import Head from './Head';
 import Body from './Body';
+import Foot from './Foot';
 
 import './Table.css';
 
@@ -109,6 +110,11 @@ function Table <
         selectedIds={selectedIds}
         setSelectedIds={setSelectedIds}
         foldedIds={foldedIds}
+      />
+
+      <Foot
+        numOfSelectedRows={selectedIds.size}
+        numOfTotalRows={data.length}
       />
     </table>
   );
