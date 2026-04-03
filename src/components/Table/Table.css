@@ -150,13 +150,13 @@ tr.assignment-row > td:last-child {
 .footer > .pagination > button {
   width: 26px;
   height: 26px;
-
+/* 
   background-color: white;
   border: 1px solid grey;
   border-radius: 4px;
-  cursor: pointer;
+  cursor: pointer; */
 }
-
+/* 
 .footer > .pagination > button:hover {
   background-color: #ddd;
-}
+} */
