@@ -1,10 +1,13 @@
-import type { Column } from './components/Table/Column';
-import type { User } from './components/Table/UserRow';
 
 import Table from './components/Table/Table';
-import UserRow from './components/Table/UserRow';
+import UserRow from './modules/User/components/UserRow';
+import UserTableContext from './modules/User/constants/UserTableContext';
+
+import { userColumns } from './modules/User/constants/UserColumns';
+import type { User } from './modules/User/types/User';
 
 import './App.css';
+import UserRowList from './modules/User/components/UserRowList';
 
 function App() {
   const users: User[] = [
@@ -38,22 +41,14 @@ function App() {
     }
   ];
 
-  const columns: Column<User, Exclude<keyof User, "assignments">>[] = [
-    { label: "ID", key: "id", hidden: false, width: 50, sortable: true, groupable: false },
-    {
-      label: "Name", hidden: false, children: [
-        { label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false },
-        { label: "Middle", key: "middleName", hidden: false, width: 100, sortable: true, groupable: false },
-        { label: "Last", key: "lastName", hidden: false, width: 200, sortable: true, groupable: false }
-      ]
-    },
-    { label: "Grade", key: "grade", hidden: true, width: 80, sortable: false, groupable: true },
-    { label: "Age", key: "age", hidden: false, sortable: true, groupable: false },
-    { label: "Email", key: "email", hidden: false, width: 220, sortable: false, groupable: false }
-  ];
-
   return (
-    <Table data={users} Row={UserRow} columns={columns} />
+    <Table
+      data={users}
+      columns={userColumns}
+      Context={UserTableContext}
+      RowListComponent={UserRowList}
+      RowComponent={UserRow}
+    />
   )
 }
 

@@ -39,13 +39,15 @@ function Toolbar <
   const dataColumns: Column<T, K>[] = [];
 
   function dfs(columns: Column<T, K>[]) {
-    columns.forEach(column => {
-      if (column.children && column.children.length > 0) {
-        dfs(column.children);
-      } else {
-        dataColumns.push(column);
-      }
-    })
+    columns
+      .filter(column => !column.render)
+      .forEach(column => {
+        if (column.children && column.children.length > 0) {
+          dfs(column.children);
+        } else {
+          dataColumns.push(column);
+        }
+      })
   }
   dfs(columns);
 
@@ -77,17 +79,17 @@ function Toolbar <
             <div className="dropdown" ref={dropdownRef}>
               {
                 dataColumns.map((column, i) =>
-                    column.key && (
-                        <label key={i} className="dropdown-item">
-                          <input
-                            type="checkbox"
-                            checked={column.hidden !== true}
-                            onChange={() => toggleColumn(column)}
-                          />
-                          {column.label}
-                        </label>
-                      )
+                  column.key && (
+                    <label key={i} className="dropdown-item">
+                      <input
+                        type="checkbox"
+                        checked={column.hidden !== true}
+                        onChange={() => toggleColumn(column)}
+                      />
+                      {column.label}
+                    </label>
                   )
+                )
               }
             </div>
           )

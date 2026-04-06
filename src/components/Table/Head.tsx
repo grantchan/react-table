@@ -2,21 +2,15 @@ import { useState } from 'react';
 
 import type { Column } from './Column';
 import { countLeaves } from './Column';
+import { useSortContext } from './SortContext';
 
 function Head <
   T extends {id: number},
   K extends keyof T
 > ({
-   columns,
-   sortBy,
-   onSortByChange
+   columns
  }: {
    columns: Column<T, K>[];
-   sortBy?: {
-     column: Column<T, K> | null;
-     direction?: 'asc' | 'desc';
-   };
-   onSortByChange?: (newSortBy: { column: Column<T, K> | null }) => void
  }) {
   // Table header rows and initial column widths.
   const rows: Column<T, K>[][] = [];
@@ -71,6 +65,8 @@ function Head <
         document.addEventListener("mouseup", onMouseUp);
       }
 
+  const {sortBy, onSortByChange} = useSortContext();
+
   return (
     <thead>
       {
@@ -98,7 +94,7 @@ function Head <
                     {
                       col.sortable
                         ? <button 
-                            onClick={() => onSortByChange?.({ column: col ?? null})}
+                            onClick={() => onSortByChange({ column: col ?? null})}
                             className="sortable-header"
                           >
                             {col.label} {sortBy?.column === col ? (sortBy?.direction === 'asc' ? '▲' : '▼') : ''}

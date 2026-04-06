@@ -1,5 +1,8 @@
 
-export interface Column<T extends {id: number}, K extends keyof T> {
+export interface Column<
+  T extends {id: number},
+  K extends keyof T
+> {
   label: string;
 
   key?: K;

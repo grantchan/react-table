@@ -1,8 +1,16 @@
+
+import type { Column } from "./Column";
 import Pagination from "./Pagination";
 
-function Foot({ numOfSelectedRows, numOfTotalRows }: {
-  numOfSelectedRows: number;
-  numOfTotalRows: number;
+function Foot<
+  T extends {id: number},
+  K extends keyof T
+> ({
+  data,
+  columns
+} : {
+  data: T[];
+  columns: Column<T, K>[]
 }) {
   const pageSize = 10;
 
@@ -12,10 +20,13 @@ function Foot({ numOfSelectedRows, numOfTotalRows }: {
         <td colSpan={999}>
           <div className='footer'>
             <div className='summary'>
-              { numOfSelectedRows} of { numOfTotalRows } row(s) selected
+              {data.length} row(s)
+              {
+                /* { ctx.selected.size } of { data.length } row(s) selected */
+              }
             </div>
             <Pagination
-              numOfTotalRows={numOfTotalRows}
+              numOfTotalRows={data.length}
               pageSize={pageSize}
             />
           </div>
