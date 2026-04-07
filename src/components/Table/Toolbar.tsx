@@ -1,18 +1,15 @@
-import { useEffect, useRef, useState } from "react";
-
 import type { Column } from "./Column";
+import { useGroupContext } from "./GroupContext";
 
-function Toolbar <
-  T extends {id: number},
+function Toolbar<
+  T extends { id: number },
   K extends keyof T
-> ({
-   columns, setColumns
- }: {
-   columns: Column<T, K>[];
-   setColumns: React.Dispatch<React.SetStateAction<Column<T, K>[]>>;
- }) {
-  const [open, setOpen] = useState<boolean>(false);
-
+>({
+  columns, setColumns
+}: {
+  columns: Column<T, K>[];
+  setColumns: React.Dispatch<React.SetStateAction<Column<T, K>[]>>;
+}) {
   function toggleColumn(column: Column<T, K>) {
 
     function toggle(cols: Column<T, K>[]): Column<T, K>[] {
@@ -35,7 +32,7 @@ function Toolbar <
 
     setColumns(prev => toggle(prev));
   }
-  
+
   const dataColumns: Column<T, K>[] = [];
 
   function dfs(columns: Column<T, K>[]) {
@@ -51,49 +48,58 @@ function Toolbar <
   }
   dfs(columns);
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    }
-    
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  const {groupBy, setGroupBy} = useGroupContext();
 
   return (
     <caption>
-      <div className='toolbar'>
-        <input type="text" placeholder='Filter emails...'/>
-        
-        <button className="hamburger" onClick={() => setOpen(prev => !prev)}>☰</button>
+      <div className="toolbar">
+        <input type="text" placeholder="Filter emails..." />
 
-        {
-          open && (
-            <div className="dropdown" ref={dropdownRef}>
-              {
-                dataColumns.map((column, i) =>
-                  column.key && (
-                    <label key={i} className="dropdown-item">
-                      <input
-                        type="checkbox"
-                        checked={column.hidden !== true}
-                        onChange={() => toggleColumn(column)}
-                      />
-                      {column.label}
-                    </label>
-                  )
-                )
-              }
-            </div>
-          )
-        }
+        <button
+          className="hamburger"
+          popoverTarget="columns-popover"
+        >
+          ☰
+        </button>
+
+        <div id="columns-popover" popover="auto" className="dropdown">
+          {dataColumns.map(
+            (column, i) =>
+              column.key && (
+                <label key={i} className="dropdown-item">
+                  <input
+                    type="checkbox"
+                    checked={column.hidden !== true}
+                    onChange={() => toggleColumn(column)}
+                  />
+                  {column.label}
+                </label>
+              )
+          )}
+
+          <button
+            className="dropdown-item submenu-trigger"
+            popoverTarget="groupby-popover"
+          >
+            Group by →
+          </button>
+        </div>
+
+        {/* Submenu popover */}
+        <div id="groupby-popover" popover="auto" className="dropdown submenu">
+          {dataColumns
+            .filter(col => col.groupable)
+            .map((column, i) => (
+              <label key={i} className="dropdown-item">
+                <input
+                  type="checkbox"
+                  checked={groupBy === column}
+                  onChange={() => setGroupBy((groupBy === column) ? undefined : column)}
+                />
+                {column.label}
+              </label>
+            ))}
+        </div>
       </div>
     </caption>
   )

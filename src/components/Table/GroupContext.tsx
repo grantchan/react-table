@@ -6,7 +6,7 @@ export interface GroupContextType<
   K extends keyof T
 > {
   groupBy?: Column<T, K>,
-  setGroupBy?: React.Dispatch<React.SetStateAction<Column<T, K> | undefined>>,
+  setGroupBy: React.Dispatch<React.SetStateAction<Column<T, K> | undefined>>,
 }
 
 const Context = createContext<GroupContextType<any, any> | null>(null);

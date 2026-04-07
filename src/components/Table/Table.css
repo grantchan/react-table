@@ -109,12 +109,16 @@ tr.assignment-row > td:last-child {
 
 .hamburger {
   padding: 0 4px 1px;
+  anchor-name: --menu-btn;
 }
 
 .dropdown {
   position: absolute;
-  top: 100%;
-  right: 0;
+  inset: auto;
+  position-anchor: --menu-btn;
+  top: anchor(bottom);
+  right: anchor(right);
+
   background: white;
   border: 1px solid #ccc;
   padding: 6px;
@@ -133,6 +137,17 @@ tr.assignment-row > td:last-child {
 
 .dropdown-item:hover {
   background-color: #efefef;
+}
+
+.submenu-trigger {
+  anchor-name: --groupby-anchor;
+}
+
+.submenu {
+  position-anchor: --groupby-anchor;
+  top: anchor(top);
+  left: anchor(right);
+  margin-left: 4px;
 }
 
 .footer {
