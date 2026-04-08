@@ -2,6 +2,8 @@
 import type { Column } from "./Column";
 import Pagination from "./Pagination";
 
+import "./Foot.css";
+
 function Foot<
   T extends {id: number},
   K extends keyof T
