@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: .6rem;
+}
+
+.footer > .pagination {
+  display: flex;
+  gap: .3rem;
+}
+
+.footer > .pagination > button {
+  width: 26px;
+  height: 26px;
+/* 
+  background-color: white;
+  border: 1px solid grey;
+  border-radius: 4px;
+  cursor: pointer; */
+}
+/* 
+.footer > .pagination > button:hover {
+  background-color: #ddd;
+} */

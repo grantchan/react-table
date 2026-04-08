@@ -40,7 +40,7 @@ th {
   background: #5dabff;
 }
 
-th>button.sortable-header {
+th > button.sortable-header {
   background: none;
   border: none;
   cursor: pointer;
@@ -91,87 +91,3 @@ tr.assignment-row > td:last-child {
   justify-content: center;
 }
 
-.toolbar {
-  display: flex;
-  margin: .5rem;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-}
-
-.toolbar input[type="text"] {
-  padding: 2px;
-}
-
-.toolbar input[type="text"]:focus {
-  outline: none;
-}
-
-.hamburger {
-  padding: 0 4px 1px;
-  anchor-name: --menu-btn;
-}
-
-.dropdown {
-  position: absolute;
-  inset: auto;
-  position-anchor: --menu-btn;
-  top: anchor(bottom);
-  right: anchor(right);
-
-  background: white;
-  border: 1px solid #ccc;
-  padding: 6px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-}
-
-.dropdown-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 6px;
-  cursor: pointer;
-  font-size: .9rem;
-}
-
-.dropdown-item:hover {
-  background-color: #efefef;
-}
-
-.submenu-trigger {
-  anchor-name: --groupby-anchor;
-}
-
-.submenu {
-  position-anchor: --groupby-anchor;
-  top: anchor(top);
-  left: anchor(right);
-  margin-left: 4px;
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: .5rem;
-}
-
-.footer > .pagination {
-  display: flex;
-  gap: .3rem;
-}
-
-.footer > .pagination > button {
-  width: 26px;
-  height: 26px;
-/* 
-  background-color: white;
-  border: 1px solid grey;
-  border-radius: 4px;
-  cursor: pointer; */
-}
-/* 
-.footer > .pagination > button:hover {
-  background-color: #ddd;
-} */

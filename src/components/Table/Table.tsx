@@ -27,7 +27,7 @@ function Table <
     columns: Column<T, K>[];
     Context: React.ComponentType<{children: React.ReactNode}>;
     RowListComponent?: React.ComponentType<{
-      data: T[],
+      groupedData: Record<string, T[]>,
       columns: Column<T, K>[],
       RowComponent: React.ComponentType<{data: T, columns: Column<T, K>[]}>
     }>;

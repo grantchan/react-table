@@ -1,6 +1,8 @@
 import type { Column } from "./Column";
 import { useGroupContext } from "./GroupContext";
 
+import "./Toolbar.css";
+
 function Toolbar<
   T extends { id: number },
   K extends keyof T
@@ -53,7 +55,9 @@ function Toolbar<
   return (
     <caption>
       <div className="toolbar">
-        <input type="text" placeholder="Filter emails..." />
+        <button>
+          New Item
+        </button>
 
         <button
           className="hamburger"
