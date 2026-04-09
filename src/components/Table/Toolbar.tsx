@@ -81,12 +81,15 @@ function Toolbar<
               )
           )}
 
-          <button
+          {dataColumns
+             .filter(col => col.groupable)
+             .length > 0 && (<button
             className="dropdown-item submenu-trigger"
             popoverTarget="groupby-popover"
           >
             Group by →
-          </button>
+          </button>)
+          }
         </div>
 
         {/* Submenu popover */}
