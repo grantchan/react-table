@@ -91,3 +91,6 @@ tr.assignment-row > td:last-child {
   justify-content: center;
 }
 
+.text-align-center {
+  text-align: center;
+}

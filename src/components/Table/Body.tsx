@@ -34,32 +34,37 @@ function Body <
   if (sortBy?.column) {
     const { column, direction = 'asc' } = sortBy;
 
-    sortedData.sort((a, b) => {
-      if (!column.key) return 0;
+    let sortFn = column.sortFn;
+    if (sortFn) {
+      sortedData.sort(sortFn);
+    } else {
+      sortedData.sort((a, b) => {
+        if (!column.key) return 0;
 
-      const valA = a[column.key as keyof T];
-      const valB = b[column.key as keyof T];
+        const valA = a[column.key as keyof T];
+        const valB = b[column.key as keyof T];
 
-      // Handle null / undefined
-      if (valA == null && valB == null) return 0;
-      if (valA == null) return 1;
-      if (valB == null) return -1;
+        // Handle null / undefined
+        if (valA == null && valB == null) return 0;
+        if (valA == null) return 1;
+        if (valB == null) return -1;
 
-      // String comparison
-      if (typeof valA === 'string' && typeof valB === 'string') {
-        const result = valA.localeCompare(valB, undefined, { sensitivity: 'base' });
-        return direction === 'asc' ? result : -result;
-      }
+        // String comparison
+        if (typeof valA === 'string' && typeof valB === 'string') {
+          const result = valA.localeCompare(valB, undefined, { sensitivity: 'base' });
+          return direction === 'asc' ? result : -result;
+        }
 
-      // Number comparison
-      if (typeof valA === 'number' && typeof valB === 'number') {
-        return direction === 'asc'
-          ? valA - valB
-          : valB - valA;
-      }
+        // Number comparison
+        if (typeof valA === 'number' && typeof valB === 'number') {
+          return direction === 'asc'
+            ? valA - valB
+            : valB - valA;
+        }
 
-      return 0;
-    });
+        return 0;
+      });
+    }
   }
 
   // group data

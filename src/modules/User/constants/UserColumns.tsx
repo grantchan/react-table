@@ -3,7 +3,7 @@ import type { User } from "../types/User";
 import { useTableContext } from "./UserTableContext";
 
 const selectColumn: Column<User, any> = {
-  label: '', key: 'select', hidden: false, width: 23, sortable: false, groupable: false,
+  label: '', key: 'select', class: "text-align-center", hidden: false, width: 23, sortable: false, groupable: false,
   render: (row: User) => {
     const {selected, toggleSelect} = useTableContext();
 
@@ -16,13 +16,11 @@ const selectColumn: Column<User, any> = {
 }
 
 const foldColumn: Column<User, any> = {
-  label: '', key: 'fold', hidden: false, width: 23, sortable: false, groupable: false,
+  label: '', key: 'fold', class: "text-align-center", hidden: false, width: 23, sortable: false, groupable: false,
   render: (row: User) => {
     const {folded, toggleFold} = useTableContext();
 
-    return folded.has(row.id)
-        ? <button onClick={() => toggleFold(row.id)}>&#8862;</button>
-        : <button onClick={() => toggleFold(row.id)}>&#8863;</button>
+    return <button onClick={() => toggleFold(row.id)}>{folded.has(row.id) ? '⊞' : '⊟'}</button>
   }
 }
 

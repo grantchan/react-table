@@ -6,12 +6,15 @@ export interface Column<
   label: string;
 
   key?: K;
+  class?: string;
   colSpan?: number;
 
   hidden?: boolean;
   width?: number;
-  
+
+  // filterable, searchable
   sortable?: boolean;
+  sortFn?: <U>(a: U, b: U) => number;
   groupable?: boolean;
 
   children?: Column<T, K>[];
