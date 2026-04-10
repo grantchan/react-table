@@ -18,7 +18,7 @@ function App() {
         {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 82}
       ]
     }, {
-      id: 2, firstName: "Bob", middleName: "Lee", lastName: "Johnson", grade: 2, age: 34, email: "bob@example.com",
+      id: 20, firstName: "Bob", middleName: "Lee", lastName: "Johnson", grade: 2, age: 34, email: "bob@example.com",
       assignments: [
         {id: 1001, name: 'Sorting', due: new Date('2026-02-01').toLocaleString(), score: 76},
         {id: 1002, name: 'Searching', due: new Date('2026-02-28').toLocaleString(), score: 84}

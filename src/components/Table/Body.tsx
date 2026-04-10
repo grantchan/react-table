@@ -36,7 +36,7 @@ function Body <
 
     let sortFn = column.sortFn;
     if (sortFn) {
-      sortedData.sort(sortFn);
+      sortedData.sort((a, b) => sortFn(a, b, direction));
     } else {
       sortedData.sort((a, b) => {
         if (!column.key) return 0;

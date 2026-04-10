@@ -14,7 +14,7 @@ export interface Column<
 
   // filterable, searchable
   sortable?: boolean;
-  sortFn?: <U>(a: U, b: U) => number;
+  sortFn?: (a: T, b: T, direction: 'asc' | 'desc') => number;
   groupable?: boolean;
 
   children?: Column<T, K>[];

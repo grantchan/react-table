@@ -26,7 +26,12 @@ const foldColumn: Column<User, any> = {
 
 export const userColumns: Column<User, Exclude<keyof User, "assignments">>[] = [
   selectColumn, foldColumn,
-  { label: "ID", key: "id", hidden: false, width: 50, sortable: true, groupable: false },
+  { label: "ID", key: "id", hidden: false, width: 50, sortable: true,
+    sortFn: (a, b, direction) => {
+      const result = String(a.id).localeCompare(String(b.id));
+      return direction === 'asc' ? result : -result;
+    },
+    groupable: false },
   {
     label: "Name", hidden: false, children: [
       { label: "First", key: "firstName", hidden: false, width: 200, sortable: true, groupable: false },
