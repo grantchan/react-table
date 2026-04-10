@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { Column } from "./Column";
+import Cell from "./Cell";
 
 function Row<
   T extends {id: number},
@@ -31,11 +32,7 @@ function Row<
     {
       dataColumns
         .filter(column => column.hidden === false)
-        .map((column, i) => 
-          column.render
-            ? <td key={i}>{column.render(data)}</td>
-            : <td key={i}>{String(data[column.key as keyof T])}</td>
-        )
+        .map((column, i) => <Cell key={i} data={data} column={column} />)
     }
   </tr>
 }

@@ -6,6 +6,7 @@ import type { User } from "../types/User";
 import type { Assignment } from "../types/Assignment";
 import AssignmentRow from "./AssignmentRow";
 import { useTableContext } from "../constants/UserTableContext";
+import Cell from "../../../components/Table/Cell";
 
 function UserRow({
   data,
@@ -70,16 +71,7 @@ function UserRow({
         {
           dataColumns
             .filter(column => column.hidden === false)
-            .map((column, i) => 
-                <td key={i}>
-                  {
-                    column.render? column.render(data)
-                      : (column.key && data[column.key])
-                        ? String(data[column.key])
-                        : null
-                  }
-                </td>
-              )
+            .map((column, i) => <Cell key={i} data={data} column={column} />)
         }
       </tr>
       {

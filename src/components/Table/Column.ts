@@ -10,6 +10,7 @@ export interface Column<
 
   hidden?: boolean;
   width?: number;
+  
   sortable?: boolean;
   groupable?: boolean;
 

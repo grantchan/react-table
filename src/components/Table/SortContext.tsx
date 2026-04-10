@@ -52,11 +52,9 @@ function SortContext<
       };
     });
   }
-
-  // const [groupBy, setGroupBy] = useState<Column<T, K>>();
   
   return (
-    <Context.Provider value={{sortBy, onSortByChange/*, groupBy, setGroupBy*/}}>
+    <Context.Provider value={{sortBy, onSortByChange}}>
       { children }
     </Context.Provider>
   )
