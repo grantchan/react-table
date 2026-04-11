@@ -1,4 +1,5 @@
 import type { Column } from "./Column";
+import { useColumnContext } from "./contexts/ColumnContext";
 import { useGroupContext } from "./contexts/GroupContext";
 
 import "./Toolbar.css";
@@ -6,12 +7,9 @@ import "./Toolbar.css";
 function Toolbar<
   T extends { id: number },
   K extends keyof T
->({
-  columns, setColumns
-}: {
-  columns: Column<T, K>[];
-  setColumns: React.Dispatch<React.SetStateAction<Column<T, K>[]>>;
-}) {
+>() {
+  const {columns, setColumns} = useColumnContext();
+
   function toggleColumn(column: Column<T, K>) {
 
     function toggle(cols: Column<T, K>[]): Column<T, K>[] {

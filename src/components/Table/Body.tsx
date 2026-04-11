@@ -11,14 +11,11 @@ function Body <
   T extends {id: number},
   K extends keyof T
 > ({
-  columns,
   RowListComponent = RowList,
   RowComponent = Row
 }: {
-  columns: Column<T, K>[];
   RowListComponent?: React.ComponentType<{
     groupedData: Record<string, T[]>,
-    columns: Column<T, K>[],
     RowComponent: React.ComponentType<{data: T, columns: Column<T, K>[]}>
   }>
     RowComponent?: React.ComponentType<{
@@ -87,7 +84,7 @@ function Body <
   }
 
   return (
-    <RowListComponent groupedData={groupedData} columns={columns} RowComponent={RowComponent} />
+    <RowListComponent groupedData={groupedData} RowComponent={RowComponent} />
   );
 }
 
