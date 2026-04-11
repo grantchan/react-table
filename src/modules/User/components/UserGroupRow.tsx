@@ -21,7 +21,7 @@ function UserGroupRow({
       rows.forEach(row => toggleSelect(row.id))
     } else {
       rows.forEach(row => {
-        if (selectedIds.has(row.id)) {
+        if (!selectedIds.has(row.id)) {
           toggleSelect(row.id);
         }
       })
