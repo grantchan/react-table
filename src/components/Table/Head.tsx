@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Column } from './Column';
 import { countLeaves } from './Column';
-import { useSortContext } from './SortContext';
+import { useSortContext } from './contexts/SortContext';
 
 function Head <
   T extends {id: number},

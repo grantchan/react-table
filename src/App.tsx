@@ -1,7 +1,7 @@
 
 import Table from './components/Table/Table';
 import UserRow from './modules/User/components/UserRow';
-import UserTableContext from './modules/User/constants/UserTableContext';
+import UserTableContext from './modules/User/contexts/UserTableContext';
 
 import { userColumns } from './modules/User/constants/UserColumns';
 import type { User } from './modules/User/types/User';
@@ -43,7 +43,7 @@ function App() {
 
   return (
     <Table
-      data={users}
+      dataSource={{data: users}}
       columns={userColumns}
       Context={UserTableContext}
       RowListComponent={UserRowList}

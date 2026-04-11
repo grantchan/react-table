@@ -3,19 +3,18 @@ import React from 'react';
 import type { Column } from './Column';
 import RowList from './RowList';
 import Row from './Row';
-import { useSortContext } from './SortContext';
-import { useGroupContext } from './GroupContext';
+import { useSortContext } from './contexts/SortContext';
+import { useGroupContext } from './contexts/GroupContext';
+import { useDataContext } from './contexts/DataContext';
 
 function Body <
   T extends {id: number},
   K extends keyof T
 > ({
-  data,
   columns,
   RowListComponent = RowList,
   RowComponent = Row
 }: {
-  data: T[];
   columns: Column<T, K>[];
   RowListComponent?: React.ComponentType<{
     groupedData: Record<string, T[]>,
@@ -27,10 +26,12 @@ function Body <
       columns: Column<T, K>[]
     }>;
 }) {
+
+  const {data} = useDataContext();
   const {sortBy} = useSortContext();
 
   // sort data
-  let sortedData = [...data];
+  let sortedData = [...data] as T[];
   if (sortBy?.column) {
     const { column, direction = 'asc' } = sortBy;
 

@@ -1,5 +1,5 @@
-import { useGroupContext } from "../../../components/Table/GroupContext";
-import { useTableContext } from "../constants/UserTableContext";
+import { useGroupContext } from "../../../components/Table/contexts/GroupContext";
+import { useTableContext } from "../contexts/UserTableContext";
 import type { User } from "../types/User";
 
 function UserGroupRow({

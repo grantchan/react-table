@@ -1,21 +1,13 @@
-
-import type { Column } from "./Column";
 import Pagination from "./Pagination";
 
 import "./Foot.css";
+import { useDataContext } from "./contexts/DataContext";
 
-function Foot<
-  T extends {id: number},
-  K extends keyof T
-> ({
-  data,
-  columns
-} : {
-  data: T[];
-  columns: Column<T, K>[]
-}) {
+function Foot() {
   const pageSize = 10;
 
+  const {data} = useDataContext();
+  
   return (
     <tfoot>
       <tr>

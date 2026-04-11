@@ -1,6 +1,6 @@
 import type { Column } from "../../../components/Table/Column";
 import type { User } from "../types/User";
-import { useTableContext } from "./UserTableContext";
+import { useTableContext } from "../contexts/UserTableContext";
 
 const selectColumn: Column<User, any> = {
   label: '', key: 'select', class: "text-align-center", hidden: false, width: 23, sortable: false, groupable: false,

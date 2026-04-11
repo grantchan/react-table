@@ -3,7 +3,7 @@ import type { Column } from "../../../components/Table/Column";
 import type { User } from "../types/User";
 import UserRow from "./UserRow";
 import UserGroupRow from "./UserGroupRow";
-import { useGroupContext } from "../../../components/Table/GroupContext";
+import { useGroupContext } from "../../../components/Table/contexts/GroupContext";
 
 function UserRowList({
   groupedData,

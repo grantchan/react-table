@@ -5,7 +5,7 @@ import type { User } from "../types/User";
 
 import type { Assignment } from "../types/Assignment";
 import AssignmentRow from "./AssignmentRow";
-import { useTableContext } from "../constants/UserTableContext";
+import { useTableContext } from "../contexts/UserTableContext";
 import Cell from "../../../components/Table/Cell";
 
 function UserRow({

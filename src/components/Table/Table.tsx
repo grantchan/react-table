@@ -10,20 +10,21 @@ import Foot from './Foot';
 
 import './Table.css';
 import RowList from './RowList';
-import SortContext from './SortContext';
-import GroupContext from './GroupContext';
+import SortContext from './contexts/SortContext';
+import GroupContext from './contexts/GroupContext';
+import DataContext from './contexts/DataContext';
 
 function Table <
   T extends {id: number},
   K extends keyof T
 > ({
-   data,
+   dataSource,
    columns,
    Context,
    RowListComponent = RowList,
    RowComponent = Row
   }: {
-    data: T[];
+    dataSource: WithDataProps<T> | WithEndpointProps;
     columns: Column<T, K>[];
     Context: React.ComponentType<{children: React.ReactNode}>;
     RowListComponent?: React.ComponentType<{
@@ -42,21 +43,19 @@ function Table <
       <Context>
         <SortContext>
           <GroupContext>
-            <Toolbar columns={dataColumns} setColumns={setDataColumns} />
+            <DataContext dataSource={dataSource}>
+              <Toolbar columns={dataColumns} setColumns={setDataColumns} />
 
-            <Head columns={dataColumns} />
+              <Head columns={dataColumns} />
 
-            <Body
-              data={data}
-              columns={dataColumns}
-              RowListComponent={RowListComponent}
-              RowComponent={RowComponent}
-            />
+              <Body
+                columns={dataColumns}
+                RowListComponent={RowListComponent}
+                RowComponent={RowComponent}
+              />
 
-            <Foot
-              data={data}
-              columns={dataColumns}
-            />
+              <Foot />
+            </DataContext>
           </GroupContext>
         </SortContext>
       </Context>

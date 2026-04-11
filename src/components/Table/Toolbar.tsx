@@ -1,5 +1,5 @@
 import type { Column } from "./Column";
-import { useGroupContext } from "./GroupContext";
+import { useGroupContext } from "./contexts/GroupContext";
 
 import "./Toolbar.css";
 
