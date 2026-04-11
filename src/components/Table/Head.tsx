@@ -3,15 +3,12 @@ import { useState } from 'react';
 import type { Column } from './Column';
 import { countLeaves } from './Column';
 import { useSortContext } from './contexts/SortContext';
+import { useColumnContext } from './contexts/ColumnContext';
 
 function Head <
   T extends {id: number},
   K extends keyof T
-> ({
-   columns
- }: {
-   columns: Column<T, K>[];
- }) {
+> () {
   // Table header rows and initial column widths.
   const rows: Column<T, K>[][] = [];
   const initalWidths: number[][] = [];
@@ -34,6 +31,9 @@ function Head <
         }
       });
   }
+
+  const {columns} = useColumnContext();
+  
   buildRows(columns, 0);
 
   const [columnWidths, setColumnWidths] = useState(() => initalWidths);

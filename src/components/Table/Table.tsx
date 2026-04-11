@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import type { Column } from './Column';
 
 import Toolbar from './Toolbar'
@@ -13,6 +11,7 @@ import RowList from './RowList';
 import SortContext from './contexts/SortContext';
 import GroupContext from './contexts/GroupContext';
 import DataContext from './contexts/DataContext';
+import ColumnContext from './contexts/ColumnContext';
 
 function Table <
   T extends {id: number},
@@ -29,33 +28,32 @@ function Table <
     Context: React.ComponentType<{children: React.ReactNode}>;
     RowListComponent?: React.ComponentType<{
       groupedData: Record<string, T[]>,
-      columns: Column<T, K>[],
       RowComponent: React.ComponentType<{data: T, columns: Column<T, K>[]}>
     }>;
     RowComponent?: React.ComponentType<{data: T,
       columns: Column<T, K>[]
     }>;
   }) {
-  const [dataColumns, setDataColumns] = useState<Column<T, K>[]>(columns);
 
   return (
     <table>
       <Context>
         <SortContext>
           <GroupContext>
-            <DataContext dataSource={dataSource}>
-              <Toolbar columns={dataColumns} setColumns={setDataColumns} />
+            <ColumnContext dataColumns={columns}>
+              <DataContext dataSource={dataSource}>
+                <Toolbar />
 
-              <Head columns={dataColumns} />
+                <Head />
 
-              <Body
-                columns={dataColumns}
-                RowListComponent={RowListComponent}
-                RowComponent={RowComponent}
-              />
+                <Body
+                  RowListComponent={RowListComponent}
+                  RowComponent={RowComponent}
+                />
 
-              <Foot />
-            </DataContext>
+                <Foot />
+              </DataContext>
+            </ColumnContext>
           </GroupContext>
         </SortContext>
       </Context>

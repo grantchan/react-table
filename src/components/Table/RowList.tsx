@@ -1,19 +1,20 @@
 import React from "react";
 import type { Column } from "./Column";
 import Row from "./Row";
+import { useColumnContext } from "./contexts/ColumnContext";
 
 function RowList<
   T extends {id: number},
   K extends keyof T
 > ({
   groupedData,
-  columns,
   RowComponent = Row
 }: {
   groupedData: Record<string, T[]>;
-  columns: Column<T, K>[];
   RowComponent?: React.ComponentType<{data: T, columns: Column<T, K>[]}>;
 }) {
+  const {columns} = useColumnContext();
+  
   return <React.Fragment>
     {
       Object.keys(groupedData).map((groupValue, i) => {
