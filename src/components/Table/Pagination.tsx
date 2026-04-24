@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { useDataContext } from "./contexts/DataContext";
 
-function Pagination({ numOfTotalRows, pageSize, numOfSibling=1 }: {
-  numOfTotalRows: number;
-  pageSize: number;
+function Pagination({ numOfSibling=1 }: {
   numOfSibling?: number;
 }) {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalPages = Math.ceil(numOfTotalRows / pageSize);
+  const {totalRows, params, setParams} = useDataContext();
+
+  const paramSize = params?.get('size');
+  const pageSize = paramSize ? Number(paramSize) : Number.MAX_SAFE_INTEGER;
+  const totalPages = Math.ceil((totalRows ?? 1) / pageSize);
 
   const pages: (number | '...')[] = [];
   const left = Math.max(currentPage - numOfSibling, 1);
@@ -28,11 +31,24 @@ function Pagination({ numOfTotalRows, pageSize, numOfSibling=1 }: {
     pages.push('...');
   }
 
+
+  function gotoPage(num: number) {
+    setCurrentPage(num);
+
+    setParams(prev => {
+      const newParams = new URLSearchParams(prev);
+      
+      newParams.set("page", String(num - 1));
+
+      return newParams;
+    });
+  }
+
   return (
     <div className='pagination'>
       {/* First Page */}
       <button
-        onClick={() => setCurrentPage(1)}
+        onClick={() => gotoPage(1)}
         disabled={currentPage === 1}
       >
         {'<<'}
@@ -40,7 +56,7 @@ function Pagination({ numOfTotalRows, pageSize, numOfSibling=1 }: {
 
       {/* Previous Page */}
       <button
-        onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
+        onClick={() => gotoPage(Math.max(currentPage - 1, 1))}
         disabled={currentPage === 1}
       >
         {'<'}
@@ -55,7 +71,7 @@ function Pagination({ numOfTotalRows, pageSize, numOfSibling=1 }: {
             ) : (
               <button
                 key={i}
-                onClick={() => setCurrentPage(p)}
+                onClick={() => gotoPage(p)}
                 style={{
                   fontWeight: currentPage === p ? 'bold' : 'normal',
                 }}
@@ -66,14 +82,14 @@ function Pagination({ numOfTotalRows, pageSize, numOfSibling=1 }: {
           )}
 
       <button
-        onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
+        onClick={() => gotoPage(Math.min(currentPage + 1, totalPages))}
         disabled={currentPage === totalPages}
       >
         {'>'}
       </button>
 
       <button
-        onClick={() => setCurrentPage(totalPages)}
+        onClick={() => gotoPage(totalPages)}
         disabled={currentPage === totalPages}
       >
         {'>>'}
