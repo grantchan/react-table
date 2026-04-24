@@ -5,6 +5,9 @@ export type DataContextType<T> = {
   setData: React.Dispatch<React.SetStateAction<T[]>>;
   endpoint?: string;
   setEndpoint: React.Dispatch<React.SetStateAction<string | undefined>>;
+  params?: URLSearchParams | undefined;
+  setParams: React.Dispatch<React.SetStateAction<URLSearchParams | undefined>>;
+  totalRows: number | undefined;
 }
 
 const Context = createContext<DataContextType<any> | null>(null);
@@ -25,21 +28,29 @@ function DataContext<T> ({
 }) {
   const [data, setData] = useState<T[]>([]);
   const [endpoint, setEndpoint] = useState<string | undefined>(undefined);
+  const [params, setParams] = useState(dataSource.params);
+  const [totalRows, setTotalRows] = useState<number | undefined>(undefined);
   
   useEffect(() => {
     const fetchData = async () => {
       if ('endpoint' in dataSource && dataSource.endpoint) {
-        const res = await fetch(dataSource.endpoint);
+        const endpoint = dataSource.endpoint;
+
+        const query = params?.toString();
+        const res = await fetch(query ? `${endpoint}?${query}` : endpoint);
+
         const json = await res.json();
 
         if (!res.ok) throw new Error(json.message);
 
-        setData(json.data);
+        setData(json.data.result);
         setEndpoint(dataSource.endpoint);
+        setTotalRows(json.data.totalItems ?? undefined)
       }
     }
+    
     fetchData();
-  });
+  }, [params]);
 
   useEffect(() => {
     if ('data' in dataSource && dataSource.data) {
@@ -48,7 +59,7 @@ function DataContext<T> ({
   });
 
   return (
-    <Context.Provider value={{data, setData, endpoint, setEndpoint}}>
+    <Context.Provider value={{data, setData, endpoint, setEndpoint, params, setParams, totalRows}}>
       { children }
     </Context.Provider>
   )

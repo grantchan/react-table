@@ -11,7 +11,9 @@ function UserRowList({
   RowComponent = UserRow
 }: {
   groupedData: Record<string, User[]>;
-  RowComponent?: React.ComponentType<{data: User, columns: Column<User, Exclude<keyof User, "assignments">>[]}>;
+  RowComponent?: React.ComponentType<{
+    data: User,
+    columns: Column<User, Exclude<keyof User, "assignments">>[]}>;
 }) {
   const {groupBy} = useGroupContext();
   const {columns} = useColumnContext();
