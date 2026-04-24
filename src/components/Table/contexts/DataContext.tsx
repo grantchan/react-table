@@ -30,7 +30,7 @@ function DataContext<T> ({
   const [endpoint, setEndpoint] = useState<string | undefined>(undefined);
   const [params, setParams] = useState(dataSource.params);
   const [totalRows, setTotalRows] = useState<number | undefined>(undefined);
-  
+
   useEffect(() => {
     const fetchData = async () => {
       if ('endpoint' in dataSource && dataSource.endpoint) {
@@ -55,6 +55,7 @@ function DataContext<T> ({
   useEffect(() => {
     if ('data' in dataSource && dataSource.data) {
       setData(dataSource.data);
+      setTotalRows(dataSource.data.length);
     }
   });
 

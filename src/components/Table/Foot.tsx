@@ -4,8 +4,6 @@ import "./Foot.css";
 import { useDataContext } from "./contexts/DataContext";
 
 function Foot() {
-  const pageSize = 10;
-
   const {data} = useDataContext();
   
   return (
@@ -19,10 +17,7 @@ function Foot() {
                 /* { ctx.selected.size } of { data.length } row(s) selected */
               }
             </div>
-            <Pagination
-              numOfTotalRows={data.length}
-              pageSize={pageSize}
-            />
+            <Pagination />
           </div>
         </td>
       </tr>

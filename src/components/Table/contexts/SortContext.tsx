@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react"
-import type { Column } from "./Column"
+import type { Column } from "../Column"
 
 export interface SortContextType<
   T extends {id: number},
