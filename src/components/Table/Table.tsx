@@ -38,24 +38,24 @@ function Table <
   return (
     <table>
       <Context>
-        <SortContext>
-          <GroupContext>
-            <ColumnContext dataColumns={columns}>
-              <DataContext dataSource={dataSource}>
-                <Toolbar />
+        <DataContext dataSource={dataSource}>
+          <SortContext>
+            <GroupContext>
+              <ColumnContext dataColumns={columns}>
+                  <Toolbar />
 
-                <Head />
+                  <Head />
 
-                <Body
-                  RowListComponent={RowListComponent}
-                  RowComponent={RowComponent}
-                />
+                  <Body
+                    RowListComponent={RowListComponent}
+                    RowComponent={RowComponent}
+                  />
 
-                <Foot />
-              </DataContext>
-            </ColumnContext>
-          </GroupContext>
-        </SortContext>
+                  <Foot />
+              </ColumnContext>
+            </GroupContext>
+          </SortContext>
+        </DataContext>
       </Context>
     </table>
   );

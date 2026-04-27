@@ -1,12 +1,14 @@
 import type { Column } from "../../../components/Table/Column";
-import type { Assignment } from "../types/Assignment";
+import type { Class } from "../types/Class";
 
-function AssignmentRow({data, columns} : {
-  data: Assignment;
-  columns: Column<Assignment, keyof Assignment>[]
+import "./ClassRow.css";
+
+function ClassRow({data, columns} : {
+  data: Class;
+  columns: Column<Class, keyof Class>[]
 }) {
   return (
-    <tr className="assignment-row">
+    <tr className="class-row">
       {
         columns
           .filter(column => column.colSpan && column.colSpan > 0)
@@ -20,4 +22,4 @@ function AssignmentRow({data, columns} : {
   )
 }
 
-export default AssignmentRow;
+export default ClassRow;

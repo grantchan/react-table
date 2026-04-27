@@ -7,5 +7,5 @@ export type User = {
   grade: number;
   age: number;
   email: string;
-  assignments?: Assignment[];
+  classes?: Class[];
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import type { Column } from './Column';
 import RowList from './RowList';
@@ -24,51 +24,54 @@ function Body <
     }>;
 }) {
 
-  const {data} = useDataContext();
-  const {sortBy} = useSortContext();
+  const {data, params, setParams, endpoint} = useDataContext();
+  const {sortBy, sortFn} = useSortContext();
 
-  // sort data
-  let sortedData = [...data] as T[];
-  if (sortBy?.column) {
-    const { column, direction = 'asc' } = sortBy;
+  let groupedData: Record<string, T[]> = { "": data as T[] };
 
-    let sortFn = column.sortFn;
-    if (sortFn) {
-      sortedData.sort((a, b) => sortFn(a, b, direction));
-    } else {
-      sortedData.sort((a, b) => {
-        if (!column.key) return 0;
+  useEffect(() => {
+    if (sortBy.column) {
+      const sortParam =
+        sortBy.direction === 'asc'
+          ? sortBy.column.key
+          : '-' + sortBy.column.key;
 
-        const valA = a[column.key as keyof T];
-        const valB = b[column.key as keyof T];
+      if (endpoint && params.get('sort') !== sortParam) {
+        setParams(prev => {
+          const newParams = new URLSearchParams(prev);
+          newParams.set('sort', sortParam);
 
-        // Handle null / undefined
-        if (valA == null && valB == null) return 0;
-        if (valA == null) return 1;
-        if (valB == null) return -1;
-
-        // String comparison
-        if (typeof valA === 'string' && typeof valB === 'string') {
-          const result = valA.localeCompare(valB, undefined, { sensitivity: 'base' });
-          return direction === 'asc' ? result : -result;
-        }
-
-        // Number comparison
-        if (typeof valA === 'number' && typeof valB === 'number') {
-          return direction === 'asc'
-            ? valA - valB
-            : valB - valA;
-        }
-
-        return 0;
-      });
+          return newParams;
+        });
+      }
     }
-  }
-
-  // group data
-  let groupedData: Record<string, T[]> = { "": sortedData };
+  }, [sortBy])
 
   const {groupBy} = useGroupContext();
+
+  useEffect(() => {
+    const groupParam = groupBy?.key;
+
+    if (endpoint && params.get('group') !== groupParam) {
+      setParams(prev => {
+        const newParams = new URLSearchParams(prev);
+        if (groupParam) {
+          newParams.set('group', groupParam);
+        } else {
+          newParams.delete('group');
+        }
+
+        return newParams;
+      });
+    }
+  }, [groupBy]);
+
+  if (!endpoint) {
+    let sortedData = [...data] as T[];
+    sortedData.sort((a, b) => sortFn(a, b));
+
+    groupedData = {"": sortedData};
+  }
 
   if (groupBy && groupBy.groupable) {
     groupedData = groupedData[""].reduce((acc, item) => {

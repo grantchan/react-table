@@ -11,36 +11,45 @@ caption {
   position: relative;
 }
 
-.toolbar input[type="text"] {
-  padding: 2px;
-}
-
-.toolbar input[type="text"]:focus {
-  outline: none;
+.toolbar > .right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
 }
 
 .toolbar button {
   height: 23px;
   padding: 0 7px;
+  outline: 1px;
 }
 
-.hamburger {
-  padding: 0 4px 1px;
-  anchor-name: --menu-btn;
+.filters-popover-btn {
+  anchor-name: --filters-menu-btn;
+}
+
+.columns-popover-btn {
+  anchor-name: --columns-menu-btn;
 }
 
 .dropdown {
   position: absolute;
   inset: auto;
-  position-anchor: --menu-btn;
   top: anchor(bottom);
   right: anchor(right);
 
   background: white;
   border: 1px solid #ccc;
-  padding: 6px;
+  padding: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   z-index: 10;
+}
+
+.filters-dropdown {
+  position-anchor: --filters-menu-btn;
+}
+.columns-dropdown {
+  position-anchor: --columns-menu-btn;
 }
 
 .dropdown-item {
@@ -56,13 +65,61 @@ caption {
   background-color: #efefef;
 }
 
-.submenu-trigger {
-  anchor-name: --groupby-anchor;
+.dropdown-item + .criteria {
+  text-align: left;
+
+  height: 0;
+  width: 0;
+  overflow: hidden;
 }
 
-.submenu {
-  position-anchor: --groupby-anchor;
+.dropdown-item:has(input[type="checkbox"]:checked) + .criteria {
+  margin: .2rem 0 .8rem;
+  height: unset;
+  width: unset;
+}
+
+.criteria > select {
+  text-align: center;
+  width: 5rem;
+  background-color: #f0f0f0;
+}
+
+.criteria > input {
+  outline: 1px;
+}
+
+.criteria-number > input,
+.criteria-string > input {
+  max-width: 7rem;
+}
+
+.criteria-date {
+  display: flex;
+  flex-direction: column;
+}
+
+.criteria-date > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 12rem;
+}
+
+.groups-popover-btn {
+  anchor-name: --groups-anchor;
+}
+
+.groups-dropdown {
+  position-anchor: --groups-anchor;
+  position-try-fallbacks: --bottom-left;
   top: anchor(top);
   left: anchor(right);
   margin-left: 4px;
+}
+
+@position-try --bottom-left {
+  inset: auto;
+  top: anchor(top);
+  right: anchor(left);
 }
