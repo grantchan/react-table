@@ -1,0 +1,8 @@
+tr.class-header {
+  background-color: #efefef;
+  text-align: center;
+}
+
+tr.class-header > td {
+  color: darkblue;
+}

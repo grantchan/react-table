@@ -3,17 +3,19 @@ import { useMemo } from "react";
 import type { Column } from "../../../components/Table/Column";
 import type { User } from "../types/User";
 
-import type { Assignment } from "../types/Assignment";
-import AssignmentRow from "./AssignmentRow";
+import type { Class } from "../types/Class";
+import ClassRow from "./ClassRow";
 import { useTableContext } from "../contexts/UserTableContext";
 import Cell from "../../../components/Table/Cell";
+
+import "./UserRow.css";
 
 function UserRow({
   data,
   columns
 }: {
   data: User;
-  columns: Column<User, Exclude<keyof User, "assignments">>[];
+  columns: Column<User, Exclude<keyof User, "classes">>[];
 }) {
 
   const dataColumns = useMemo(() => {
@@ -33,11 +35,11 @@ function UserRow({
     return result;
   }, [columns]);
 
-  const assignmentColumns: Column<Assignment, any>[] = [
+  const classColumns: Column<Class, any>[] = [
     { label: "", key: 'select' },
     { label: "", key: 'fold' },
     { label: "ID", key: 'id' },
-    { label: "Assignment Name", key: 'name' },
+    { label: "Class Name", key: 'name' },
     { label: "Due Date", key: 'due' },
     { label: "Score", key: 'score' }
   ];
@@ -48,20 +50,20 @@ function UserRow({
     .forEach(column => columnMap.set(column.key ?? '', column));
 
 
-  assignmentColumns[0].colSpan = columnMap.get('select') ? 1 : 0;
-  assignmentColumns[1].colSpan = columnMap.get('fold') ? 1 : 0;
-  assignmentColumns[2].colSpan = columnMap.get('id') ? 1 : 0;
+  classColumns[0].colSpan = columnMap.get('select') ? 1 : 0;
+  classColumns[1].colSpan = columnMap.get('fold') ? 1 : 0;
+  classColumns[2].colSpan = columnMap.get('id') ? 1 : 0;
 
-  assignmentColumns[3].colSpan = 0;
-  if (columnMap.get('firstName')) assignmentColumns[3].colSpan++;
-  if (columnMap.get('middleName')) assignmentColumns[3].colSpan++;
+  classColumns[3].colSpan = 0;
+  if (columnMap.get('firstName')) classColumns[3].colSpan++;
+  if (columnMap.get('middleName')) classColumns[3].colSpan++;
   
-  assignmentColumns[4].colSpan = columnMap.get('lastName') ? 1 : 0;
+  classColumns[4].colSpan = columnMap.get('lastName') ? 1 : 0;
 
-  assignmentColumns[5].colSpan = 0;
-  if (columnMap.get('grade'))  assignmentColumns[5].colSpan++;
-  if (columnMap.get('age')) assignmentColumns[5].colSpan++;
-  if (columnMap.get('email')) assignmentColumns[5].colSpan++;
+  classColumns[5].colSpan = 0;
+  if (columnMap.get('grade'))  classColumns[5].colSpan++;
+  if (columnMap.get('age')) classColumns[5].colSpan++;
+  if (columnMap.get('email')) classColumns[5].colSpan++;
 
   const ctx = useTableContext();
 
@@ -75,9 +77,9 @@ function UserRow({
         }
       </tr>
       {
-        !ctx.folded.has(data.id) && <tr className="assignment-header">
+        !ctx.folded.has(data.id) && <tr className="class-header">
           {
-            assignmentColumns
+            classColumns
               .filter(column => column.colSpan && column.colSpan > 0)
               .map((column, i) =>
                   <td key={i} colSpan={column.colSpan}>
@@ -88,8 +90,8 @@ function UserRow({
         </tr>
       }
       {
-        !ctx.folded.has(data.id) && data.assignments?.map((assignment, i) =>
-              <AssignmentRow key={i} data={assignment} columns={assignmentColumns}/>)
+        !ctx.folded.has(data.id) && data.classes?.map((cls, i) =>
+              <ClassRow key={i} data={cls} columns={classColumns}/>)
       }
     </>
   )

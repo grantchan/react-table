@@ -13,7 +13,7 @@ function UserRowList({
   groupedData: Record<string, User[]>;
   RowComponent?: React.ComponentType<{
     data: User,
-    columns: Column<User, Exclude<keyof User, "assignments">>[]}>;
+    columns: Column<User, Exclude<keyof User, "classes">>[]}>;
 }) {
   const {groupBy} = useGroupContext();
   const {columns} = useColumnContext();

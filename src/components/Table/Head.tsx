@@ -65,7 +65,22 @@ function Head <
         document.addEventListener("mouseup", onMouseUp);
       }
 
-  const {sortBy, onSortByChange} = useSortContext();
+  const {sortBy, setSortBy} = useSortContext();
+
+  function onSortByChange(newSortBy: { column: Column<T, K> | null }) {
+    setSortBy((prev) => {
+      if (prev.column === newSortBy.column) {
+        return {
+          column: prev.column,
+          direction: prev.direction === 'asc' ? 'desc' : 'asc'
+        };
+      }
+      return {
+        column: newSortBy.column,
+        direction: 'asc'
+      };
+    });
+  }
 
   return (
     <thead>

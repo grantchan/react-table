@@ -8,9 +8,9 @@ function Pagination({ numOfSibling=1 }: {
 
   const {totalRows, params, setParams} = useDataContext();
 
-  const paramSize = params?.get('size');
-  const pageSize = paramSize ? Number(paramSize) : Number.MAX_SAFE_INTEGER;
-  const totalPages = Math.ceil((totalRows ?? 1) / pageSize);
+  const paramLimit = params?.get('limit');
+  const limit = paramLimit ? Number(paramLimit) : Number.MAX_SAFE_INTEGER;
+  const totalPages = Math.ceil((totalRows ?? 1) / limit);
 
   const pages: (number | '...')[] = [];
   const left = Math.max(currentPage - numOfSibling, 1);
@@ -38,7 +38,7 @@ function Pagination({ numOfSibling=1 }: {
     setParams(prev => {
       const newParams = new URLSearchParams(prev);
       
-      newParams.set("page", String(num - 1));
+      newParams.set("offset", String(num - 1));
 
       return newParams;
     });

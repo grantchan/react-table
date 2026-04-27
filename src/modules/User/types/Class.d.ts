@@ -1,4 +1,4 @@
-export type Assignment = {
+export type Class = {
   readonly id: number;
 
   name: string;

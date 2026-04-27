@@ -48,43 +48,6 @@ th > button.sortable-header {
   font: inherit;
 }
 
-tr.group-row {
-  background-color: #fff6f0;
-}
-
-
-tr.group-row > td {
-  font-size: 85%;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-
-tr.user-row {
-  background-color: #f9fff2;
-}
-
-tr.user-row td button {
-  border: none;
-  background: none;
-  color: #606060;
-  font-size: 91%;
-  cursor: pointer;
-}
-
-tr.assignment-header {
-  background-color: #efefef;
-  text-align: center;
-}
-
-tr.assignment-header > td {
-  font-weight: bold;
-}
-
-tr.assignment-row > td:last-child {
-  text-align: center;
-}
-
 .flex-center {
   display: flex;
   align-items: center;

@@ -1,11 +1,11 @@
 type WithDataProps<T> = {
   data: T[];
   endpoint?: never;
-  params?: URLSearchParams;
+  params: never;
 }
 
 type WithEndpointProps = {
   data?: never;
   endpoint: string;
-  params?: URLSearchParams;
+  params: URLSearchParams;
 }

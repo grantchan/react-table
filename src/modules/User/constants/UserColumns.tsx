@@ -24,7 +24,7 @@ const foldColumn: Column<User, any> = {
   }
 }
 
-export const userColumns: Column<User, Exclude<keyof User, "assignments">>[] = [
+export const userColumns: Column<User, Exclude<keyof User, "classes">>[] = [
   selectColumn, foldColumn,
   { label: "ID", key: "id", hidden: false, width: 50, sortable: true,
     sortFn: (a, b, direction) => {

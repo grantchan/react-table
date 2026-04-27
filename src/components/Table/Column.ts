@@ -12,7 +12,11 @@ export interface Column<
   hidden?: boolean;
   width?: number;
 
-  // filterable, searchable
+  filter?: {
+    type: 'string' | 'number' | 'date';
+    params?: string;
+  }
+
   sortable?: boolean;
   sortFn?: (a: T, b: T, direction: 'asc' | 'desc') => number;
   groupable?: boolean;

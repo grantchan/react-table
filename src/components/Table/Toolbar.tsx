@@ -8,7 +8,7 @@ function Toolbar<
   T extends { id: number },
   K extends keyof T
 >() {
-  const {columns, setColumns} = useColumnContext();
+  const { columns, setColumns } = useColumnContext();
 
   function toggleColumn(column: Column<T, K>) {
 
@@ -48,23 +48,75 @@ function Toolbar<
   }
   dfs(columns);
 
-  const {groupBy, setGroupBy} = useGroupContext();
+  const { groupBy, setGroupBy } = useGroupContext();
 
   return (
     <caption>
       <div className="toolbar">
-        <button>
-          New Item
-        </button>
+        <div className="left">
+          <button>
+            New Item
+          </button>
+        </div>
 
-        <button
-          className="hamburger"
-          popoverTarget="columns-popover"
-        >
-          ☰
-        </button>
+        <div className="right">
+          <button
+            className="filters-popover-btn"
+            popoverTarget="filters-popover"
+          >
+            Filters
+          </button>
 
-        <div id="columns-popover" popover="auto" className="dropdown">
+          <button
+            className="columns-popover-btn"
+            popoverTarget="columns-popover"
+          >
+            Columns
+          </button>
+        </div>
+
+        {/* Filters Dropdown Menu */}
+        <div id="filters-popover" popover="auto" className="dropdown filters-dropdown">
+          <label className="dropdown-item">
+            <input type="checkbox" />
+            First
+          </label>
+          <div className="criteria criteria-number">
+            <select>
+              <option value="equals">=</option>
+              <option value="more">&gt;=</option>
+              <option value="less">&lt;=</option>
+            </select>
+            <input type="number" />
+          </div>
+
+          <label className="dropdown-item">
+            <input type="checkbox" />
+            Middle
+          </label>
+          <div className="criteria criteria-string">
+            <select>
+              <option value="equals">=</option>
+              <option value="more">contains</option>
+            </select>
+            <input type="text" />
+          </div>
+
+          <label className="dropdown-item">
+            <input type="checkbox" />
+            Last
+          </label>
+          <div className="criteria criteria-date">
+            <label>before: <input type="date" /></label>
+            <label>after: <input type="date" /></label>
+          </div>
+
+          <button>OK</button>
+        </div>
+
+
+        {/* Columns Dropdown Menu */}
+        <div id="columns-popover" popover="auto" className="dropdown columns-dropdown">
           {dataColumns.map(
             (column, i) =>
               column.key && (
@@ -80,18 +132,21 @@ function Toolbar<
           )}
 
           {dataColumns
-             .filter(col => col.groupable)
-             .length > 0 && (<button
-            className="dropdown-item submenu-trigger"
-            popoverTarget="groupby-popover"
-          >
-            Group by →
-          </button>)
+            .filter(col => col.groupable)
+            .length > 0
+            && (
+              <button
+                className="dropdown-item groups-popover-btn"
+                popoverTarget="groups-popover"
+              >
+                Group by →
+              </button>
+            )
           }
         </div>
 
-        {/* Submenu popover */}
-        <div id="groupby-popover" popover="auto" className="dropdown submenu">
+        {/* Group popover */}
+        <div id="groups-popover" popover="auto" className="dropdown groups-dropdown">
           {dataColumns
             .filter(col => col.groupable)
             .map((column, i) => (
