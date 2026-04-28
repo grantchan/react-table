@@ -1,8 +1,13 @@
+import { useState } from "react";
 import type { Column } from "./Column";
 import { useColumnContext } from "./contexts/ColumnContext";
 import { useGroupContext } from "./contexts/GroupContext";
 
 import "./Toolbar.css";
+import React from "react";
+import NumberFilter from "./filters/NumberFilter";
+import StringFilter from "./filters/StringFilter";
+import DateFilter from "./filters/DateFilter";
 
 function Toolbar<
   T extends { id: number },
@@ -50,6 +55,38 @@ function Toolbar<
 
   const { groupBy, setGroupBy } = useGroupContext();
 
+  function criteria(column: Column<T, K>): React.ReactNode {
+    const key = column.key;
+    if (!key) return null;
+
+    const state = filters[key];
+
+    switch (column.filter?.type) {
+      case 'number':
+        return <NumberFilter state={state} onChange={(patch) => updateFilter(key, patch)} />
+
+      case 'string':
+        return <StringFilter state={state} onChange={(patch) => updateFilter(key, patch)} />
+
+      case 'date':
+        return <DateFilter state={state} onChange={(patch) => updateFilter(key, patch)} />
+    }
+
+    return null;
+  }
+
+  const [filters, setFilters] = useState<Record<K, FilterState>>({} as Record<K, FilterState>);
+
+  function updateFilter(key: K, patch: Partial<FilterState>) {
+    setFilters(prev => ({
+      ...prev,
+      [key]: {
+        ...prev[key],
+        ...patch
+      }
+    }));
+  }
+
   return (
     <caption>
       <div className="toolbar">
@@ -77,40 +114,30 @@ function Toolbar<
 
         {/* Filters Dropdown Menu */}
         <div id="filters-popover" popover="auto" className="dropdown filters-dropdown">
-          <label className="dropdown-item">
-            <input type="checkbox" />
-            First
-          </label>
-          <div className="criteria criteria-number">
-            <select>
-              <option value="equals">=</option>
-              <option value="more">&gt;=</option>
-              <option value="less">&lt;=</option>
-            </select>
-            <input type="number" />
-          </div>
+          {
+            dataColumns
+              .filter(column => column && column.filter)
+              .map((column, i) => {
+                const state = filters[column.key!] || {};
 
-          <label className="dropdown-item">
-            <input type="checkbox" />
-            Middle
-          </label>
-          <div className="criteria criteria-string">
-            <select>
-              <option value="equals">=</option>
-              <option value="more">contains</option>
-            </select>
-            <input type="text" />
-          </div>
+                return (
+                  <React.Fragment key={i}>
+                    <label className="dropdown-item">
+                      <input
+                        type="checkbox"
+                        checked={!!state.enabled} // forcing whatever enabled is into a strict boolean (true or false)
+                        onChange={e => 
+                          updateFilter(column.key!, {enabled: e.target.checked})
+                        }
+                      />
+                      {column.label}
+                    </label>
 
-          <label className="dropdown-item">
-            <input type="checkbox" />
-            Last
-          </label>
-          <div className="criteria criteria-date">
-            <label>before: <input type="date" /></label>
-            <label>after: <input type="date" /></label>
-          </div>
-
+                    {state.enabled && criteria(column)}
+                  </React.Fragment>
+                )
+              })
+          }
           <button>OK</button>
         </div>
 

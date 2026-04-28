@@ -13,7 +13,7 @@ export interface Column<
   width?: number;
 
   filter?: {
-    type: 'string' | 'number' | 'date';
+    type: FilterType;
     params?: string;
   }
 

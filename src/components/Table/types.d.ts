@@ -9,3 +9,15 @@ type WithEndpointProps = {
   endpoint: string;
   params: URLSearchParams;
 }
+
+type FilterType = 'string' | 'number' | 'date';
+
+type FilterState = {
+  enabled?: boolean;
+
+  operator?: 'equals' | 'more' | 'less' | 'contains';
+  value?: string;
+
+  before?: string;
+  after?: string;
+}
