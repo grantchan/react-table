@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import type { Column } from "./Column";
 import Cell from "./Cell";
 
+import "./Row.css";
+
 function Row<
   T extends {id: number},
   K extends keyof T

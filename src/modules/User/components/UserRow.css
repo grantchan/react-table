@@ -1,3 +1,7 @@
+tr.group-row {
+  background-color: antiquewhite;
+}
+
 tr.class-header {
   background-color: #efefef;
   text-align: center;
@@ -5,4 +9,13 @@ tr.class-header {
 
 tr.class-header > td {
   color: darkblue;
+}
+
+tr.user-row {
+  background-color: honeydew;
+}
+
+tr.user-row button {
+  border: none;
+  background-color: transparent;
 }

@@ -1,0 +1,9 @@
+tr.group-row {
+  background-color: #faffee;
+}
+
+tr.group-row > td {
+  font-size: 85%;
+  font-weight: bold;
+  text-transform: uppercase;
+}

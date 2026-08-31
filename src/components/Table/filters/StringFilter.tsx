@@ -11,7 +11,7 @@ function StringFilter({
         onChange={e => onChange({ operator: e.target.value as FilterState["operator"]})}
       >
         <option value="equals">=</option>
-        <option value="more">contains</option>
+        <option value="contains">contains</option>
       </select>
 
       <input
