@@ -1,6 +1,9 @@
 caption {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
+  position: sticky;
+  top: 0;
+  background-color: white;
 }
 
 .toolbar {
@@ -11,6 +14,7 @@ caption {
   position: relative;
 }
 
+.toolbar > .left,
 .toolbar > .right {
   display: flex;
   flex-direction: row;
@@ -20,6 +24,7 @@ caption {
 
 .toolbar button {
   height: 23px;
+  font-size: .85rem;
   padding: 0 7px;
   outline: 1px;
 }

@@ -10,11 +10,15 @@ table {
 caption {
   border: 1px solid #c4bfbf;
   border-bottom: none;
+  z-index: 9;
 }
 
 
 thead {
   background-color: #e9f1ff;
+  position: sticky;
+  top: 2.5rem;
+  z-index: 9;
 }
 
 th,
@@ -24,6 +28,13 @@ td {
 
 th {
   position: relative;
+}
+
+td {
+  padding: 0 5px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .resizer {
@@ -48,6 +59,30 @@ th > button.sortable-header {
   font: inherit;
 }
 
+.no-border {
+  border: none;
+}
+
+.border-1px-solid-grey {
+  border: 1px solid grey;
+}
+
+.no-outline {
+  outline: none;
+}
+
+.no-appearance {
+  appearance: none;
+}
+
+.transparent-background {
+  background-color: transparent;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
 .flex-center {
   display: flex;
   align-items: center;
@@ -56,4 +91,67 @@ th > button.sortable-header {
 
 .text-align-center {
   text-align: center;
+}
+
+.text-align-right {
+  text-align: right;
+}
+
+.gap-dot-6-rem {
+  gap: .6rem;
+}
+
+.font-calibri {
+  font-family: Calibri;
+}
+
+.font-sans-serif {
+  font-family: sans-serif;
+}
+
+.font-medium-bold {
+  font-size: medium;
+  font-weight: bold;
+}
+
+.width-1-rem {
+  width: 1rem;
+}
+
+.width-2-rem {
+  width: 2rem;
+}
+
+.width-3-rem {
+  width: 3rem;
+}
+
+.width-4-rem {
+  width: 4rem;
+}
+
+.width-6-rem {
+  width: 6rem;
+}
+
+.width-8-rem {
+  width: 8rem;
+}
+
+.width-10-rem {
+  width: 10rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.save-button {
+  margin-right: 1.5rem;
 }

@@ -12,17 +12,22 @@ import SortContext from './contexts/SortContext';
 import GroupContext from './contexts/GroupContext';
 import DataContext from './contexts/DataContext';
 import ColumnContext from './contexts/ColumnContext';
+import PaginationContext from './contexts/PaginationContext';
+import FilterContext from './contexts/FilterContext';
 
 function Table <
   T extends {id: number},
   K extends keyof T
 > ({
+   className,
    dataSource,
    columns,
    Context,
    RowListComponent = RowList,
-   RowComponent = Row
+   RowComponent = Row,
+   ToolbarComponent = Toolbar
   }: {
+    className?: string;
     dataSource: WithDataProps<T> | WithEndpointProps;
     columns: Column<T, K>[];
     Context: React.ComponentType<{children: React.ReactNode}>;
@@ -30,33 +35,35 @@ function Table <
       groupedData: Record<string, T[]>,
       RowComponent: React.ComponentType<{data: T, columns: Column<T, K>[]}>
     }>;
-    RowComponent?: React.ComponentType<{data: T,
-      columns: Column<T, K>[]
-    }>;
+    RowComponent?: React.ComponentType<{data: T, columns: Column<T, K>[]}>;
+    ToolbarComponent?: React.ComponentType;
   }) {
 
   return (
-    <table>
-      <Context>
-        <DataContext dataSource={dataSource}>
-          <SortContext>
-            <GroupContext>
-              <ColumnContext dataColumns={columns}>
-                  <Toolbar />
+    <table className={className}>
+      <DataContext dataSource={dataSource}>
+        <PaginationContext>
+          <FilterContext>
+            <SortContext>
+              <GroupContext>
+                <ColumnContext dataColumns={columns}>
+                  <Context>
+                    <ToolbarComponent />
 
-                  <Head />
+                    <Head />
 
-                  <Body
-                    RowListComponent={RowListComponent}
-                    RowComponent={RowComponent}
-                  />
-
-                  <Foot />
-              </ColumnContext>
-            </GroupContext>
-          </SortContext>
-        </DataContext>
-      </Context>
+                    <Body
+                      RowListComponent={RowListComponent}
+                      RowComponent={RowComponent}
+                    />
+                    <Foot />
+                  </Context>
+                </ColumnContext>
+              </GroupContext>
+            </SortContext>
+          </FilterContext>
+        </PaginationContext>
+      </DataContext>
     </table>
   );
 }
