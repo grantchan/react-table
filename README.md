@@ -1,73 +1,298 @@
-# React + TypeScript + Vite
+# React Table
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight, extensible, and fully typed React table component built with **React** and **TypeScript**.
 
-Currently, two official plugins are available:
+Unlike traditional data grid libraries, React Table focuses on providing a composable architecture that is easy to customize while remaining lightweight. It includes built-in support for sorting, filtering, grouping, pagination, nested column headers, and custom cell rendering.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> ⚠️ This project is currently under active development.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- ✅ TypeScript-first API
+- ✅ Generic data model
+- ✅ Nested (grouped) column headers
+- ✅ Client-side sorting
+- ✅ Column filtering
+- ✅ Row grouping
+- ✅ Pagination
+- ✅ Custom cell rendering
+- ✅ Custom row components
+- ✅ React Context-based state management
+- 🚧 Remote data source support
+- 🚧 Virtual scrolling
+- 🚧 Column resizing
+- 🚧 Row selection
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Build the project:
+
+```bash
+npm run build
+```
+
+---
+
+## Quick Start
+
+```tsx
+import Table, { Column } from "./Table";
+
+interface User {
+    id: number;
+    name: string;
+    age: number;
+    city: string;
+}
+
+const columns: Column<User, keyof User>[] = [
+    {
+        label: "Name",
+        key: "name",
+        sortable: true,
+    },
+    {
+        label: "Age",
+        key: "age",
+        sortable: true,
+    },
+    {
+        label: "City",
+        key: "city",
+        groupable: true,
+    },
+];
+
+<Table
+    dataSource={{ data }}
+    columns={columns}
+    Context={AppContext}
+/>;
+```
+
+---
+
+# Column Definition
+
+Each column is described by the `Column` interface.
+
+```ts
+interface Column<T, K extends keyof T> {
+    label: string;
+
+    key?: K;
+
+    sortable?: boolean;
+
+    groupable?: boolean;
+
+    hidden?: boolean;
+
+    width?: number;
+
+    render?: (row: T) => React.ReactNode;
+
+    children?: Column<T, K>[];
+}
+```
+
+---
+
+## Nested Columns
+
+Columns can be grouped to create multi-level table headers.
+
+```tsx
+const columns = [
+    {
+        label: "Personal Information",
+        children: [
+            {
+                label: "First Name",
+                key: "firstName",
+            },
+            {
+                label: "Last Name",
+                key: "lastName",
+            },
+        ],
+    },
+];
+```
+
+---
+
+## Sorting
+
+Enable sorting by setting
+
+```ts
+sortable: true;
+```
+
+For custom sorting:
+
+```ts
+sortFn: (a, b, direction) => {
+    // custom comparison
+}
+```
+
+---
+
+## Filtering
+
+Columns can define their own filters.
+
+```ts
+filter: {
+    type: "string";
+}
+```
+
+Built-in filters include:
+
+- String
+- Number
+- Date
+
+Additional filter types can be added by creating custom filter components.
+
+---
+
+## Grouping
+
+Enable grouping by setting
+
+```ts
+groupable: true;
+```
+
+The table groups rows using internal React Context without modifying the original dataset.
+
+---
+
+## Custom Cell Rendering
+
+Use the `render` function to display custom content.
+
+```tsx
+{
+    label: "Status",
+    render: (row) => (
+        <StatusBadge value={row.status} />
+    )
+}
+```
+
+---
+
+## Custom Row Component
+
+Replace the default row renderer.
+
+```tsx
+<Table
+    RowComponent={CustomRow}
+/>
+```
+
+This enables features such as
+
+- Expandable rows
+- Inline editing
+- Drag & Drop
+- Row highlighting
+- Custom interactions
+
+---
+
+# Architecture
+
+```
+Table
+├── Toolbar
+├── Head
+├── Body
+│   └── RowList
+│       └── Row
+│           └── Cell
+└── Foot
+```
+
+State management is separated into independent React Contexts.
+
+- DataContext
+- ColumnContext
+- SortContext
+- GroupContext
+
+This architecture keeps components independent and minimizes prop drilling.
+
+---
+
+# Project Structure
+
+```
+src/
+└── components/
+    └── Table/
+        ├── contexts/
+        ├── filters/
+        ├── Table.tsx
+        ├── Head.tsx
+        ├── Body.tsx
+        ├── Row.tsx
+        ├── Cell.tsx
+        ├── Toolbar.tsx
+        ├── Pagination.tsx
+        └── Foot.tsx
+```
+
+---
+
+## Development
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run locally
+
+```bash
+npm run dev
+```
+
+Lint
+
+```bash
+npm run lint
+```
+
+Build
+
+```bash
+npm run build
+```
+
+---
+
+## License
+
+MIT License
