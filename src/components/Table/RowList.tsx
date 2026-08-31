@@ -22,8 +22,8 @@ function RowList<
 
         return <tbody key={i}>
           {
-            groupRows.map(row =>
-              <RowComponent key={row.id} data={row} columns={columns} />
+            groupRows.map((row, rn) =>
+              <RowComponent key={rn} data={row} columns={columns} />
             )
           }
         </tbody>
