@@ -5,8 +5,8 @@ export type DataContextType<T> = {
   setData: React.Dispatch<React.SetStateAction<T[]>>;
   endpoint?: string;
   setEndpoint: React.Dispatch<React.SetStateAction<string | undefined>>;
-  params: URLSearchParams;
-  setParams: React.Dispatch<React.SetStateAction<URLSearchParams>>;
+  params?: URLSearchParams;
+  setParams: React.Dispatch<React.SetStateAction<URLSearchParams | undefined>>;
   totalRows: number | undefined;
 }
 
@@ -35,9 +35,11 @@ function DataContext<T> ({
     const fetchData = async () => {
       if ('endpoint' in dataSource && dataSource.endpoint) {
         const endpoint = dataSource.endpoint;
-        const query = params.toString();
+        const query = params?.toString();
 
+        console.log(query ? `${endpoint}?${query}` : endpoint);
         const res = await fetch(query ? `${endpoint}?${query}` : endpoint);
+
         const json = await res.json();
 
         if (!res.ok) throw new Error(json.message);

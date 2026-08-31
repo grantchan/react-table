@@ -1,7 +1,7 @@
 type WithDataProps<T> = {
   data: T[];
   endpoint?: never;
-  params: never;
+  params?: never;
 }
 
 type WithEndpointProps = {
