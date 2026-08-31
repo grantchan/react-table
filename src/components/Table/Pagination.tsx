@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { useDataContext } from "./contexts/DataContext";
+import { usePaginationContext } from "./contexts/PaginationContext";
 
 function Pagination({ numOfSibling=1 }: {
   numOfSibling?: number;
 }) {
-  const [currentPage, setCurrentPage] = useState(1);
+  const {currentPage, setCurrentPage} = usePaginationContext();
 
   const {totalRows, params, setParams} = useDataContext();
 
