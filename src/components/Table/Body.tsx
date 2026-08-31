@@ -31,28 +31,34 @@ function Body <
 
   useEffect(() => {
     if (sortBy.column) {
-      const sortParam =
-        sortBy.direction === 'asc'
-          ? sortBy.column.key
-          : '-' + sortBy.column.key;
+      if (sortBy.column.dbColumn) {
+        const sortParam =
+          sortBy.direction === 'asc'
+            ? sortBy.column.dbColumn
+            : '-' + sortBy.column.dbColumn;
 
-      if (endpoint && params.get('sort') !== sortParam) {
-        setParams(prev => {
-          const newParams = new URLSearchParams(prev);
-          newParams.set('sort', sortParam);
+        if (endpoint && params?.get('sort') !== sortParam) {
+          setParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set('sort', sortParam);
 
-          return newParams;
-        });
+            return newParams;
+          });
+        }
       }
     }
   }, [sortBy])
 
-  const {groupBy} = useGroupContext();
+  const {groupBy, direction} = useGroupContext();
 
   useEffect(() => {
-    const groupParam = groupBy?.key;
+    let groupParam = groupBy?.dbColumn;
+    
+    if (groupParam && direction === 'desc') {
+      groupParam = `-${groupParam}`;
+    }
 
-    if (endpoint && params.get('group') !== groupParam) {
+    if (endpoint && params?.get('group') !== groupParam) {
       setParams(prev => {
         const newParams = new URLSearchParams(prev);
         if (groupParam) {
@@ -64,7 +70,7 @@ function Body <
         return newParams;
       });
     }
-  }, [groupBy]);
+  }, [groupBy, direction]);
 
   if (!endpoint) {
     let sortedData = [...data] as T[];

@@ -7,13 +7,15 @@ export interface GroupContextType<
 > {
   groupBy?: Column<T, K>,
   setGroupBy: React.Dispatch<React.SetStateAction<Column<T, K> | undefined>>,
+  direction: 'asc' | 'desc',
+  setDirection: React.Dispatch<React.SetStateAction<"asc" | "desc">>
 }
 
 const Context = createContext<GroupContextType<any, any> | null>(null);
 
 export function useGroupContext(): GroupContextType<any, any> {
   const ctx = useContext(Context);
-  if (!ctx) throw new Error("SortContext doesn't exist");
+  if (!ctx) throw new Error("GroupContext doesn't exist");
 
   return ctx;
 }
@@ -27,9 +29,10 @@ function GroupContext<
   children: React.ReactNode
 }) {
   const [groupBy, setGroupBy] = useState<Column<T, K>>();
+  const [direction, setDirection] = useState<'asc' | 'desc'>('asc');
   
   return (
-    <Context.Provider value={{groupBy, setGroupBy}}>
+    <Context.Provider value={{groupBy, setGroupBy, direction, setDirection}}>
       { children }
     </Context.Provider>
   )

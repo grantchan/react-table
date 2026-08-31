@@ -6,6 +6,8 @@ export interface Column<
   label: string;
 
   key?: K;
+  dbColumn?: string;
+  
   class?: string;
   colSpan?: number;
 
@@ -14,7 +16,6 @@ export interface Column<
 
   filter?: {
     type: FilterType;
-    params?: string;
   }
 
   sortable?: boolean;
@@ -23,7 +24,7 @@ export interface Column<
 
   children?: Column<T, K>[];
 
-  render?: (data: T) => React.ReactElement;
+  render?: (data: T, setData?: React.Dispatch<React.SetStateAction<T>>) => React.ReactElement;
 }
 
 export function countLeaves <
